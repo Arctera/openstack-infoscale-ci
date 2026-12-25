@@ -190,7 +190,7 @@ function showOutput(id, name) {
 <div class='heading'>
 <h1>Unit Test Report</h1>
 
-<p class='attribute'><strong>Status:</strong> Pass 346 Failure 1 Skip 61</p>
+<p class='attribute'><strong>Status:</strong> Pass 347 Skip 61</p>
 
 <p class='description'></p>
 </div>
@@ -224,20 +224,20 @@ function showOutput(id, name) {
     <td> </td>
 </tr>
 
-<tr class='failClass'>
-    <td class="testname">cinder_tempest_plugin.api.volume.test_volume_revert.VolumeRevertTests</td>
-    <td class="small">2</td>
+<tr class='passClass'>
+    <td class="testname">cinder_tempest_plugin.api.volume.test_create_from_image.VolumeAndVolumeTypeFromImageTest</td>
     <td class="small">1</td>
     <td class="small">1</td>
     <td class="small">0</td>
     <td class="small">0</td>
-    <td class="small"><a href="javascript:showClassDetail('c1',2)"
+    <td class="small">0</td>
+    <td class="small"><a href="javascript:showClassDetail('c1',1)"
 >Detail</a></td>
     <td> </td>
 </tr>
 
 <tr id='pt1.1' class='hiddenRow'>
-    <td class='none'><div class='testcase'>test_volume_revert_to_snapshot[id-87b7dcb7-4950-4a3a-802c-ece55491846d]</div></td>
+    <td class='none'><div class='testcase'>test_create_from_image_with_volume_type_image_property[id-6e9266ff-a917-4dd5-aa4a-c36e59e7a2a6]</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
@@ -253,133 +253,7 @@ onclick="document.getElementById('div_pt1.1').style.display = 'none' " >
         </div>
         <pre>
         
-pt1.1: cinder_tempest_plugin.api.volume.test_volume_revert.VolumeRevertTests.test_volume_revert_to_snapshot[id-87b7dcb7-4950-4a3a-802c-ece55491846d]
-
-        </pre>
-    </div>
-    <!--css div popup end-->
-
-    </td>
-</tr>
-
-<tr id='ft1.2' class='none'>
-    <td class='failCase'><div class='testcase'>test_volume_revert_to_snapshot_after_extended_negative[id-4e8b0788-87fe-430d-be7a-444d7f8e0347]</div></td>
-    <td colspan='7' align='left'>
-
-    <!--css div popup start-->
-    <a class="popup_link" onfocus='this.blur();'
-    href="javascript:showTestDetail('div_ft1.2')" >
-        fail</a>
-
-    <div id='div_ft1.2' class="popup_window">
-        <div style='text-align: right; color:red;cursor:pointer'>
-        <a onfocus='this.blur();'
-onclick="document.getElementById('div_ft1.2').style.display = 'none' " >
-           [x]</a>
-        </div>
-        <pre>
-        
-ft1.2: cinder_tempest_plugin.api.volume.test_volume_revert.VolumeRevertTests.test_volume_revert_to_snapshot_after_extended_negative[id-4e8b0788-87fe-430d-be7a-444d7f8e0347]testtools.testresult.real._StringException: pythonlogging:'': {{{
-2026-12-25 00:39:48,355 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 202 POST http://<redacted-host>/volume/v3/volumes 0.182s
-2026-12-25 00:39:48,356 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '&lt;omitted&gt;'}
-        Body: {"volume": {"size": 1, "name": "tempest-VolumeRevertTests-Volume-704252239"}}
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:48 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-298df5cb-867a-4293-b936-b69dad6ccc6a', 'content-length': '784', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-298df5cb-867a-4293-b936-b69dad6ccc6a', 'connection': 'close', 'status': '202', 'content-location': 'http://<redacted-host>/volume/v3/volumes'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.293870", "updated_at": null, "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null}}'
-2026-12-25 00:39:48,388 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.025s
-2026-12-25 00:39:48,388 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '&lt;omitted&gt;'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:48 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-29a5892d-765c-4835-80a0-cfd89543e4b4', 'content-length': '852', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-29a5892d-765c-4835-80a0-cfd89543e4b4', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": null, "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:49,430 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.033s
-2026-12-25 00:39:49,430 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '&lt;omitted&gt;'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:49 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-92f12e2a-4d0f-483a-a865-f6bf1d5c6a02', 'content-length': '876', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-92f12e2a-4d0f-483a-a865-f6bf1d5c6a02', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:48.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:50,472 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.034s
-2026-12-25 00:39:50,472 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '&lt;omitted&gt;'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:50 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-9a640cc9-e7b5-4627-a05b-84f6d3c82e4f', 'content-length': '877', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-9a640cc9-e7b5-4627-a05b-84f6d3c82e4f', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "available", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:49.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:50,481 1523572 INFO     [tempest.common.waiters] volume 3eb8ccf4-a4d8-470f-8f4c-ceb77118125a reached available after waiting for 2.481302 seconds
-2026-12-25 00:39:50,607 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 202 POST http://<redacted-host>/volume/v3/snapshots 0.125s
-2026-12-25 00:39:50,607 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Auth-Token': '&lt;omitted&gt;'}
-        Body: {"snapshot": {"volume_id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "metadata": {"mykey1": "value1"}, "name": "tempest-VolumeRevertTests-Snapshot-376359244"}}
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:50 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-f696cef4-52aa-436b-b450-4d4a479d16d8', 'content-length': '321', 'openstack-api-version': 'volume 3.0', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-f696cef4-52aa-436b-b450-4d4a479d16d8', 'connection': 'close', 'status': '202', 'content-location': 'http://<redacted-host>/volume/v3/snapshots'}
-        Body: b'{"snapshot": {"id": "16af4282-9432-4fba-9116-0429cbc24422", "created_at": "2026-12-24T19:09:50.546198", "updated_at": null, "name": "tempest-VolumeRevertTests-Snapshot-376359244", "description": null, "volume_id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "metadata": {"mykey1": "value1"}}}'
-2026-12-25 00:39:50,625 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422 0.015s
-2026-12-25 00:39:50,625 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Auth-Token': '&lt;omitted&gt;'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:50 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-4f836865-0b12-405b-a1fc-b82afd06682e', 'content-length': '453', 'openstack-api-version': 'volume 3.0', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-4f836865-0b12-405b-a1fc-b82afd06682e', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422'}
-        Body: b'{"snapshot": {"id": "16af4282-9432-4fba-9116-0429cbc24422", "created_at": "2026-12-24T19:09:50.000000", "updated_at": null, "name": "tempest-VolumeRevertTests-Snapshot-376359244", "description": null, "volume_id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "metadata": {"mykey1": "value1"}, "os-extended-snapshot-attributes:project_id": "887b2ba2a6fd4fa1a8083bafe81d03d0", "os-extended-snapshot-attributes:progress": "0%"}}'
-2026-12-25 00:39:51,645 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422 0.016s
-2026-12-25 00:39:51,645 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Auth-Token': '&lt;omitted&gt;'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:51 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-b261000f-5fde-45b5-ac25-e1e2cd641c45', 'content-length': '480', 'openstack-api-version': 'volume 3.0', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-b261000f-5fde-45b5-ac25-e1e2cd641c45', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422'}
-        Body: b'{"snapshot": {"id": "16af4282-9432-4fba-9116-0429cbc24422", "created_at": "2026-12-24T19:09:50.000000", "updated_at": "2026-12-24T19:09:50.000000", "name": "tempest-VolumeRevertTests-Snapshot-376359244", "description": null, "volume_id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "available", "size": 1, "metadata": {"mykey1": "value1"}, "os-extended-snapshot-attributes:project_id": "887b2ba2a6fd4fa1a8083bafe81d03d0", "os-extended-snapshot-attributes:progress": "100%"}}'
-2026-12-25 00:39:51,648 1523572 INFO     [tempest.common.waiters] snapshot 16af4282-9432-4fba-9116-0429cbc24422 reached available after waiting for 1.648180 seconds
-2026-12-25 00:39:51,724 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:test_volume_revert_to_snapshot_after_extended_negative): 202 POST http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a/action 0.076s
-2026-12-25 00:39:51,724 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '&lt;omitted&gt;'}
-        Body: {"os-extend": {"new_size": 2}}
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:51 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'x-compute-request-id': 'req-8a3f1c94-c939-4afd-8b05-4af1c40906cf', 'content-length': '0', 'content-type': 'application/json', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-8a3f1c94-c939-4afd-8b05-4af1c40906cf', 'connection': 'close', 'status': '202', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a/action'}
-        Body: b''
-2026-12-25 00:39:51,748 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:test_volume_revert_to_snapshot_after_extended_negative): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.023s
-2026-12-25 00:39:51,749 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '&lt;omitted&gt;'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:51 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-6cd1c52f-0582-4a01-bfba-89610fd93496', 'content-length': '877', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-6cd1c52f-0582-4a01-bfba-89610fd93496', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "extending", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:51.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:52,793 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:test_volume_revert_to_snapshot_after_extended_negative): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.035s
-2026-12-25 00:39:52,793 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '&lt;omitted&gt;'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:52 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-cec2fbbd-d664-4a75-9eca-5ea248dccba5', 'content-length': '883', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-cec2fbbd-d664-4a75-9eca-5ea248dccba5', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "error_extending", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:51.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-}}}
-
-Traceback (most recent call last):
-  File "/opt/stack/tempest/.tox/tempest/lib/python3.12/site-packages/cinder_tempest_plugin/api/volume/test_volume_revert.py", line 68, in test_volume_revert_to_snapshot_after_extended_negative
-    waiters.wait_for_volume_resource_status(self.volumes_client,
-  File "/opt/stack/tempest/tempest/common/waiters.py", line 366, in wait_for_volume_resource_status
-    raise exceptions.VolumeExtendErrorException(volume_id=resource_id)
-tempest.exceptions.VolumeExtendErrorException: Volume 3eb8ccf4-a4d8-470f-8f4c-ceb77118125a failed to extend and is in error_extending status
-
-
-
-        </pre>
-    </div>
-    <!--css div popup end-->
-
-    </td>
-</tr>
-
-<tr class='passClass'>
-    <td class="testname">cinder_tempest_plugin.api.volume.test_create_from_image.VolumeAndVolumeTypeFromImageTest</td>
-    <td class="small">1</td>
-    <td class="small">1</td>
-    <td class="small">0</td>
-    <td class="small">0</td>
-    <td class="small">0</td>
-    <td class="small"><a href="javascript:showClassDetail('c2',1)"
->Detail</a></td>
-    <td> </td>
-</tr>
-
-<tr id='pt2.1' class='hiddenRow'>
-    <td class='none'><div class='testcase'>test_create_from_image_with_volume_type_image_property[id-6e9266ff-a917-4dd5-aa4a-c36e59e7a2a6]</div></td>
-    <td colspan='7' align='left'>
-
-    <!--css div popup start-->
-    <a class="popup_link" onfocus='this.blur();'
-    href="javascript:showTestDetail('div_pt2.1')" >
-        pass</a>
-
-    <div id='div_pt2.1' class="popup_window">
-        <div style='text-align: right; color:red;cursor:pointer'>
-        <a onfocus='this.blur();'
-onclick="document.getElementById('div_pt2.1').style.display = 'none' " >
-           [x]</a>
-        </div>
-        <pre>
-        
-pt2.1: cinder_tempest_plugin.api.volume.test_create_from_image.VolumeAndVolumeTypeFromImageTest.test_create_from_image_with_volume_type_image_property[id-6e9266ff-a917-4dd5-aa4a-c36e59e7a2a6]
+pt1.1: cinder_tempest_plugin.api.volume.test_create_from_image.VolumeAndVolumeTypeFromImageTest.test_create_from_image_with_volume_type_image_property[id-6e9266ff-a917-4dd5-aa4a-c36e59e7a2a6]
 
         </pre>
     </div>
@@ -395,29 +269,29 @@ pt2.1: cinder_tempest_plugin.api.volume.test_create_from_image.VolumeAndVolumeTy
     <td class="small">0</td>
     <td class="small">0</td>
     <td class="small">0</td>
-    <td class="small"><a href="javascript:showClassDetail('c3',1)"
+    <td class="small"><a href="javascript:showClassDetail('c2',1)"
 >Detail</a></td>
     <td> </td>
 </tr>
 
-<tr id='pt3.1' class='hiddenRow'>
+<tr id='pt2.1' class='hiddenRow'>
     <td class='none'><div class='testcase'>test_create_from_image_multiple[id-8976a11b-1ddc-49b6-b66f-8c26adf3fa9e]</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
     <a class="popup_link" onfocus='this.blur();'
-    href="javascript:showTestDetail('div_pt3.1')" >
+    href="javascript:showTestDetail('div_pt2.1')" >
         pass</a>
 
-    <div id='div_pt3.1' class="popup_window">
+    <div id='div_pt2.1' class="popup_window">
         <div style='text-align: right; color:red;cursor:pointer'>
         <a onfocus='this.blur();'
-onclick="document.getElementById('div_pt3.1').style.display = 'none' " >
+onclick="document.getElementById('div_pt2.1').style.display = 'none' " >
            [x]</a>
         </div>
         <pre>
         
-pt3.1: cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromImageTest.test_create_from_image_multiple[id-8976a11b-1ddc-49b6-b66f-8c26adf3fa9e]
+pt2.1: cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromImageTest.test_create_from_image_multiple[id-8976a11b-1ddc-49b6-b66f-8c26adf3fa9e]
 
         </pre>
     </div>
@@ -433,29 +307,29 @@ pt3.1: cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.Creat
     <td class="small">0</td>
     <td class="small">0</td>
     <td class="small">0</td>
-    <td class="small"><a href="javascript:showClassDetail('c4',1)"
+    <td class="small"><a href="javascript:showClassDetail('c3',1)"
 >Detail</a></td>
     <td> </td>
 </tr>
 
-<tr id='pt4.1' class='hiddenRow'>
+<tr id='pt3.1' class='hiddenRow'>
     <td class='none'><div class='testcase'>test_create_multiple_volume_from_snapshot[id-3b879ad1-d861-4ad3-b2c8-c89162e867c3]</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
     <a class="popup_link" onfocus='this.blur();'
-    href="javascript:showTestDetail('div_pt4.1')" >
+    href="javascript:showTestDetail('div_pt3.1')" >
         pass</a>
 
-    <div id='div_pt4.1' class="popup_window">
+    <div id='div_pt3.1' class="popup_window">
         <div style='text-align: right; color:red;cursor:pointer'>
         <a onfocus='this.blur();'
-onclick="document.getElementById('div_pt4.1').style.display = 'none' " >
+onclick="document.getElementById('div_pt3.1').style.display = 'none' " >
            [x]</a>
         </div>
         <pre>
         
-pt4.1: cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromSnapshotTest.test_create_multiple_volume_from_snapshot[id-3b879ad1-d861-4ad3-b2c8-c89162e867c3]
+pt3.1: cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromSnapshotTest.test_create_multiple_volume_from_snapshot[id-3b879ad1-d861-4ad3-b2c8-c89162e867c3]
 
         </pre>
     </div>
@@ -471,29 +345,29 @@ pt4.1: cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.Creat
     <td class="small">0</td>
     <td class="small">0</td>
     <td class="small">0</td>
-    <td class="small"><a href="javascript:showClassDetail('c5',1)"
+    <td class="small"><a href="javascript:showClassDetail('c4',1)"
 >Detail</a></td>
     <td> </td>
 </tr>
 
-<tr id='pt5.1' class='hiddenRow'>
+<tr id='pt4.1' class='hiddenRow'>
     <td class='none'><div class='testcase'>test_create_multiple_volume_from_source_volume[id-b4a250d1-3ffd-4727-a2f5-9d858b298558]</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
     <a class="popup_link" onfocus='this.blur();'
-    href="javascript:showTestDetail('div_pt5.1')" >
+    href="javascript:showTestDetail('div_pt4.1')" >
         pass</a>
 
-    <div id='div_pt5.1' class="popup_window">
+    <div id='div_pt4.1' class="popup_window">
         <div style='text-align: right; color:red;cursor:pointer'>
         <a onfocus='this.blur();'
-onclick="document.getElementById('div_pt5.1').style.display = 'none' " >
+onclick="document.getElementById('div_pt4.1').style.display = 'none' " >
            [x]</a>
         </div>
         <pre>
         
-pt5.1: cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromSourceVolumeTest.test_create_multiple_volume_from_source_volume[id-b4a250d1-3ffd-4727-a2f5-9d858b298558]
+pt4.1: cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromSourceVolumeTest.test_create_multiple_volume_from_source_volume[id-b4a250d1-3ffd-4727-a2f5-9d858b298558]
 
         </pre>
     </div>
@@ -509,29 +383,29 @@ pt5.1: cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.Creat
     <td class="small">0</td>
     <td class="small">0</td>
     <td class="small">0</td>
-    <td class="small"><a href="javascript:showClassDetail('c6',4)"
+    <td class="small"><a href="javascript:showClassDetail('c5',4)"
 >Detail</a></td>
     <td> </td>
 </tr>
 
-<tr id='pt6.1' class='hiddenRow'>
+<tr id='pt5.1' class='hiddenRow'>
     <td class='none'><div class='testcase'>test_delete_dep_chain[id-f8278e5c-50ff-4a1d-8670-3ca0866d411a]</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
     <a class="popup_link" onfocus='this.blur();'
-    href="javascript:showTestDetail('div_pt6.1')" >
+    href="javascript:showTestDetail('div_pt5.1')" >
         pass</a>
 
-    <div id='div_pt6.1' class="popup_window">
+    <div id='div_pt5.1' class="popup_window">
         <div style='text-align: right; color:red;cursor:pointer'>
         <a onfocus='this.blur();'
-onclick="document.getElementById('div_pt6.1').style.display = 'none' " >
+onclick="document.getElementById('div_pt5.1').style.display = 'none' " >
            [x]</a>
         </div>
         <pre>
         
-pt6.1: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_dep_chain[id-f8278e5c-50ff-4a1d-8670-3ca0866d411a]
+pt5.1: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_dep_chain[id-f8278e5c-50ff-4a1d-8670-3ca0866d411a]
 
         </pre>
     </div>
@@ -540,24 +414,24 @@ pt6.1: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyT
     </td>
 </tr>
 
-<tr id='pt6.2' class='hiddenRow'>
+<tr id='pt5.2' class='hiddenRow'>
     <td class='none'><div class='testcase'>test_delete_dep_chain_2[id-63447ef8-e667-4796-ba66-1b9b883af1f1]</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
     <a class="popup_link" onfocus='this.blur();'
-    href="javascript:showTestDetail('div_pt6.2')" >
+    href="javascript:showTestDetail('div_pt5.2')" >
         pass</a>
 
-    <div id='div_pt6.2' class="popup_window">
+    <div id='div_pt5.2' class="popup_window">
         <div style='text-align: right; color:red;cursor:pointer'>
         <a onfocus='this.blur();'
-onclick="document.getElementById('div_pt6.2').style.display = 'none' " >
+onclick="document.getElementById('div_pt5.2').style.display = 'none' " >
            [x]</a>
         </div>
         <pre>
         
-pt6.2: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_dep_chain_2[id-63447ef8-e667-4796-ba66-1b9b883af1f1]
+pt5.2: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_dep_chain_2[id-63447ef8-e667-4796-ba66-1b9b883af1f1]
 
         </pre>
     </div>
@@ -566,24 +440,24 @@ pt6.2: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyT
     </td>
 </tr>
 
-<tr id='pt6.3' class='hiddenRow'>
+<tr id='pt5.3' class='hiddenRow'>
     <td class='none'><div class='testcase'>test_delete_source_snapshot[id-900d8ea5-2afd-4fe5-a0c3-fab4744f0d40]</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
     <a class="popup_link" onfocus='this.blur();'
-    href="javascript:showTestDetail('div_pt6.3')" >
+    href="javascript:showTestDetail('div_pt5.3')" >
         pass</a>
 
-    <div id='div_pt6.3' class="popup_window">
+    <div id='div_pt5.3' class="popup_window">
         <div style='text-align: right; color:red;cursor:pointer'>
         <a onfocus='this.blur();'
-onclick="document.getElementById('div_pt6.3').style.display = 'none' " >
+onclick="document.getElementById('div_pt5.3').style.display = 'none' " >
            [x]</a>
         </div>
         <pre>
         
-pt6.3: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_source_snapshot[id-900d8ea5-2afd-4fe5-a0c3-fab4744f0d40]
+pt5.3: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_source_snapshot[id-900d8ea5-2afd-4fe5-a0c3-fab4744f0d40]
 
         </pre>
     </div>
@@ -592,24 +466,24 @@ pt6.3: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyT
     </td>
 </tr>
 
-<tr id='pt6.4' class='hiddenRow'>
+<tr id='pt5.4' class='hiddenRow'>
     <td class='none'><div class='testcase'>test_delete_source_volume[id-42e9df95-854b-4840-9d55-ae62f65e9b8e]</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
     <a class="popup_link" onfocus='this.blur();'
-    href="javascript:showTestDetail('div_pt6.4')" >
+    href="javascript:showTestDetail('div_pt5.4')" >
         pass</a>
 
-    <div id='div_pt6.4' class="popup_window">
+    <div id='div_pt5.4' class="popup_window">
         <div style='text-align: right; color:red;cursor:pointer'>
         <a onfocus='this.blur();'
-onclick="document.getElementById('div_pt6.4').style.display = 'none' " >
+onclick="document.getElementById('div_pt5.4').style.display = 'none' " >
            [x]</a>
         </div>
         <pre>
         
-pt6.4: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_source_volume[id-42e9df95-854b-4840-9d55-ae62f65e9b8e]
+pt5.4: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_source_volume[id-42e9df95-854b-4840-9d55-ae62f65e9b8e]
 
         </pre>
     </div>
@@ -625,13 +499,103 @@ pt6.4: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyT
     <td class="small">0</td>
     <td class="small">0</td>
     <td class="small">0</td>
-    <td class="small"><a href="javascript:showClassDetail('c7',3)"
+    <td class="small"><a href="javascript:showClassDetail('c6',3)"
+>Detail</a></td>
+    <td> </td>
+</tr>
+
+<tr id='pt6.1' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_image_volume_dependencies_1[id-7a9fba78-2e4b-42b1-9898-bb4a60685320,image,volume]</div></td>
+    <td colspan='7' align='left'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();'
+    href="javascript:showTestDetail('div_pt6.1')" >
+        pass</a>
+
+    <div id='div_pt6.1' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();'
+onclick="document.getElementById('div_pt6.1').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt6.1: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_1[id-7a9fba78-2e4b-42b1-9898-bb4a60685320,image,volume]
+
+        </pre>
+    </div>
+    <!--css div popup end-->
+
+    </td>
+</tr>
+
+<tr id='pt6.2' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_image_volume_dependencies_2[id-0e20bd6e-440f-41d8-9b5d-fc047ac00423,image,volume]</div></td>
+    <td colspan='7' align='left'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();'
+    href="javascript:showTestDetail('div_pt6.2')" >
+        pass</a>
+
+    <div id='div_pt6.2' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();'
+onclick="document.getElementById('div_pt6.2').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt6.2: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_2[id-0e20bd6e-440f-41d8-9b5d-fc047ac00423,image,volume]
+
+        </pre>
+    </div>
+    <!--css div popup end-->
+
+    </td>
+</tr>
+
+<tr id='pt6.3' class='hiddenRow'>
+    <td class='none'><div class='testcase'>test_image_volume_dependencies_3[id-e6050452-06bd-4c7f-9912-45178c83e379,image,volume]</div></td>
+    <td colspan='7' align='left'>
+
+    <!--css div popup start-->
+    <a class="popup_link" onfocus='this.blur();'
+    href="javascript:showTestDetail('div_pt6.3')" >
+        pass</a>
+
+    <div id='div_pt6.3' class="popup_window">
+        <div style='text-align: right; color:red;cursor:pointer'>
+        <a onfocus='this.blur();'
+onclick="document.getElementById('div_pt6.3').style.display = 'none' " >
+           [x]</a>
+        </div>
+        <pre>
+        
+pt6.3: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_3[id-e6050452-06bd-4c7f-9912-45178c83e379,image,volume]
+
+        </pre>
+    </div>
+    <!--css div popup end-->
+
+    </td>
+</tr>
+
+<tr class='passClass'>
+    <td class="testname">cinder_tempest_plugin.api.volume.test_volume_revert.VolumeRevertTests</td>
+    <td class="small">2</td>
+    <td class="small">2</td>
+    <td class="small">0</td>
+    <td class="small">0</td>
+    <td class="small">0</td>
+    <td class="small"><a href="javascript:showClassDetail('c7',2)"
 >Detail</a></td>
     <td> </td>
 </tr>
 
 <tr id='pt7.1' class='hiddenRow'>
-    <td class='none'><div class='testcase'>test_image_volume_dependencies_1[id-7a9fba78-2e4b-42b1-9898-bb4a60685320,image,volume]</div></td>
+    <td class='none'><div class='testcase'>test_volume_revert_to_snapshot[id-87b7dcb7-4950-4a3a-802c-ece55491846d]</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
@@ -647,7 +611,7 @@ onclick="document.getElementById('div_pt7.1').style.display = 'none' " >
         </div>
         <pre>
         
-pt7.1: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_1[id-7a9fba78-2e4b-42b1-9898-bb4a60685320,image,volume]
+pt7.1: cinder_tempest_plugin.api.volume.test_volume_revert.VolumeRevertTests.test_volume_revert_to_snapshot[id-87b7dcb7-4950-4a3a-802c-ece55491846d]
 
         </pre>
     </div>
@@ -657,7 +621,7 @@ pt7.1: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDepend
 </tr>
 
 <tr id='pt7.2' class='hiddenRow'>
-    <td class='none'><div class='testcase'>test_image_volume_dependencies_2[id-0e20bd6e-440f-41d8-9b5d-fc047ac00423,image,volume]</div></td>
+    <td class='none'><div class='testcase'>test_volume_revert_to_snapshot_after_extended_negative[id-4e8b0788-87fe-430d-be7a-444d7f8e0347]</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
@@ -673,33 +637,7 @@ onclick="document.getElementById('div_pt7.2').style.display = 'none' " >
         </div>
         <pre>
         
-pt7.2: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_2[id-0e20bd6e-440f-41d8-9b5d-fc047ac00423,image,volume]
-
-        </pre>
-    </div>
-    <!--css div popup end-->
-
-    </td>
-</tr>
-
-<tr id='pt7.3' class='hiddenRow'>
-    <td class='none'><div class='testcase'>test_image_volume_dependencies_3[id-e6050452-06bd-4c7f-9912-45178c83e379,image,volume]</div></td>
-    <td colspan='7' align='left'>
-
-    <!--css div popup start-->
-    <a class="popup_link" onfocus='this.blur();'
-    href="javascript:showTestDetail('div_pt7.3')" >
-        pass</a>
-
-    <div id='div_pt7.3' class="popup_window">
-        <div style='text-align: right; color:red;cursor:pointer'>
-        <a onfocus='this.blur();'
-onclick="document.getElementById('div_pt7.3').style.display = 'none' " >
-           [x]</a>
-        </div>
-        <pre>
-        
-pt7.3: cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_3[id-e6050452-06bd-4c7f-9912-45178c83e379,image,volume]
+pt7.2: cinder_tempest_plugin.api.volume.test_volume_revert.VolumeRevertTests.test_volume_revert_to_snapshot_after_extended_negative[id-4e8b0788-87fe-430d-be7a-444d7f8e0347]
 
         </pre>
     </div>
@@ -3715,7 +3653,7 @@ pt29.1: setUpClass (cinder_tempest_plugin.api.volume.test_volume_backup.VolumesB
 </tr>
 
 <tr id='pt30.1' class='hiddenRow'>
-    <td class='none'><div class='testcase'>ProjectMemberTests39)</div></td>
+    <td class='none'><div class='testcase'>ProjectMemberTests33)</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
@@ -3731,7 +3669,7 @@ onclick="document.getElementById('div_pt30.1').style.display = 'none' " >
         </div>
         <pre>
         
-pt30.1: setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectMemberTests39)
+pt30.1: setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectMemberTests33)
 
         </pre>
     </div>
@@ -3767,7 +3705,7 @@ pt30.2: setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectAdminTests
 </tr>
 
 <tr id='pt30.3' class='hiddenRow'>
-    <td class='none'><div class='testcase'>ProjectReaderTests33)</div></td>
+    <td class='none'><div class='testcase'>ProjectReaderTests39)</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
@@ -3783,7 +3721,7 @@ onclick="document.getElementById('div_pt30.3').style.display = 'none' " >
         </div>
         <pre>
         
-pt30.3: setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectReaderTests33)
+pt30.3: setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectReaderTests39)
 
         </pre>
     </div>
@@ -3793,7 +3731,7 @@ pt30.3: setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectReaderTest
 </tr>
 
 <tr id='pt30.4' class='hiddenRow'>
-    <td class='none'><div class='testcase'>ProjectReaderTests39)</div></td>
+    <td class='none'><div class='testcase'>ProjectReaderTests33)</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
@@ -3809,7 +3747,7 @@ onclick="document.getElementById('div_pt30.4').style.display = 'none' " >
         </div>
         <pre>
         
-pt30.4: setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectReaderTests39)
+pt30.4: setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectReaderTests33)
 
         </pre>
     </div>
@@ -3845,7 +3783,7 @@ pt30.5: setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectAdminTests
 </tr>
 
 <tr id='pt30.6' class='hiddenRow'>
-    <td class='none'><div class='testcase'>ProjectMemberTests33)</div></td>
+    <td class='none'><div class='testcase'>ProjectMemberTests39)</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
@@ -3861,7 +3799,7 @@ onclick="document.getElementById('div_pt30.6').style.display = 'none' " >
         </div>
         <pre>
         
-pt30.6: setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectMemberTests33)
+pt30.6: setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectMemberTests39)
 
         </pre>
     </div>
@@ -4073,7 +4011,7 @@ pt35.1: setUpClass (cinder_tempest_plugin.scenario.test_volume_replication.Volum
 </tr>
 
 <tr id='pt36.1' class='hiddenRow'>
-    <td class='none'><div class='testcase'>LiveMigrationWithoutHostTest)</div></td>
+    <td class='none'><div class='testcase'>LiveMigrationTest)</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
@@ -4089,7 +4027,7 @@ onclick="document.getElementById('div_pt36.1').style.display = 'none' " >
         </div>
         <pre>
         
-pt36.1: setUpClass (tempest.api.compute.admin.test_live_migration.LiveMigrationWithoutHostTest)
+pt36.1: setUpClass (tempest.api.compute.admin.test_live_migration.LiveMigrationTest)
 
         </pre>
     </div>
@@ -4099,7 +4037,7 @@ pt36.1: setUpClass (tempest.api.compute.admin.test_live_migration.LiveMigrationW
 </tr>
 
 <tr id='pt36.2' class='hiddenRow'>
-    <td class='none'><div class='testcase'>LiveAutoBlockMigrationV225Test)</div></td>
+    <td class='none'><div class='testcase'>LiveMigrationWithoutHostTest)</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
@@ -4115,7 +4053,7 @@ onclick="document.getElementById('div_pt36.2').style.display = 'none' " >
         </div>
         <pre>
         
-pt36.2: setUpClass (tempest.api.compute.admin.test_live_migration.LiveAutoBlockMigrationV225Test)
+pt36.2: setUpClass (tempest.api.compute.admin.test_live_migration.LiveMigrationWithoutHostTest)
 
         </pre>
     </div>
@@ -4125,7 +4063,7 @@ pt36.2: setUpClass (tempest.api.compute.admin.test_live_migration.LiveAutoBlockM
 </tr>
 
 <tr id='pt36.3' class='hiddenRow'>
-    <td class='none'><div class='testcase'>LiveMigrationTest)</div></td>
+    <td class='none'><div class='testcase'>LiveAutoBlockMigrationV225Test)</div></td>
     <td colspan='7' align='left'>
 
     <!--css div popup start-->
@@ -4141,7 +4079,7 @@ onclick="document.getElementById('div_pt36.3').style.display = 'none' " >
         </div>
         <pre>
         
-pt36.3: setUpClass (tempest.api.compute.admin.test_live_migration.LiveMigrationTest)
+pt36.3: setUpClass (tempest.api.compute.admin.test_live_migration.LiveAutoBlockMigrationV225Test)
 
         </pre>
     </div>
@@ -12469,8 +12407,8 @@ pt131.1: tempest.scenario.test_volume_boot_pattern.TestVolumeBootPatternV346.tes
 <tr id='total_row'>
     <td>Total</td>
     <td>408</td>
-    <td>346</td>
-    <td>1</td>
+    <td>347</td>
+    <td>0</td>
     <td>0</td>
     <td>61</td>
     <td>&nbsp;</td>

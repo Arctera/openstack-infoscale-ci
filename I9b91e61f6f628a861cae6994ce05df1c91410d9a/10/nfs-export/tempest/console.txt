@@ -1,601 +1,447 @@
 all develop-inst-nodeps: /opt/stack/tempest
 all installed: attrs==26.1.0,autopage==0.6.0,bcrypt==5.1.0,certifi==2026.11.20,cffi==2.1.1,charset-normalizer==3.5.3,cinder-tempest-plugin @ git+https://opendev.org/openstack/cinder-tempest-plugin@3a7cdf421e9ff906071d6d105d3fc8bee00b1455,cliff==4.17.0,cmd2==4.4.5,cryptography==51.0.1,debtcollector==3.2.0,defusedxml==0.7.1,fasteners==0.20,fixtures==4.3.2,idna==3.22,invoke==3.0.3,iso8601==2.1.0,jsonschema==4.26.0,jsonschema-specifications==2025.9.1,markdown-it-py==4.3.0,mdurl==0.1.2,msgpack==1.2.4,netaddr==1.3.0,oslo.concurrency==7.7.0,oslo.config==10.8.1,oslo.context==6.6.0,oslo.i18n==6.9.0,oslo.log==8.4.0,oslo.serialization==5.11.0,oslo.utils==10.3.0,packaging==26.4,paramiko==5.1.0,pbr==7.1.3,prettytable==3.19.0,prompt_toolkit==3.0.53,psutil==7.2.2,pycparser==3.12,Pygments==2.21.0,PyNaCl==1.6.2,pyparsing==3.3.2,pyperclip==1.11.0,python-dateutil==2.9.0.post0,python-subunit==1.4.6,PyYAML==6.0.4,referencing==0.37.0,requests==2.34.2,rfc3986==2.0.0,rich==15.0.0,rich-argparse==1.8.0,rpds-py==2026.9.1,setuptools==84.2.1,six==1.17.0,stestr==4.2.1,stevedore==5.10.0,-e git+https://opendev.org/openstack/tempest.git@38e5a65a497a8b1b89fd097c619b2794b36b1e0f#egg=tempest,testscenarios==0.7.0,testtools==2.9.2,tomlkit==0.15.3,typing_extensions==4.16.0,urllib3==2.8.0,voluptuous==0.16.0,wcwidth==0.9.6,wrapt==2.5.2
-all run-test-pre: PYTHONHASHSEED='2503490621'
+all run-test-pre: PYTHONHASHSEED='3006463942'
 all run-test: commands[0] | find . -type f -name '*.pyc' -delete
 all run-test: commands[1] | tempest run --regex '(^tempest\.(api|scenario)\..*volume|^cinder_tempest_plugin\.)'
-{2} setUpClass (tempest.api.compute.admin.test_live_migration.LiveMigrationWithoutHostTest) ... SKIPPED: LiveMigrationWithoutHostTest skipped as live-migration is not available
-{8} setUpClass (tempest.api.compute.admin.test_live_migration.LiveAutoBlockMigrationV225Test) ... SKIPPED: LiveAutoBlockMigrationV225Test skipped as live-migration is not available
-{4} setUpClass (tempest.api.compute.admin.test_live_migration.LiveMigrationTest) ... SKIPPED: LiveMigrationTest skipped as live-migration is not available
-{4} setUpClass (tempest.api.compute.admin.test_volume_swap.TestMultiAttachVolumeSwap) ... SKIPPED: Volume multi-attach is not available.
-{10} setUpClass (tempest.api.volume.admin.test_encrypted_volumes_extend.EncryptedVolumesExtendAttachedTest) ... SKIPPED: Attached encrypted volume extend is disabled.
-{4} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_invalid_size [0.123554s] ... ok
-{4} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_size_zero [0.009929s] ... ok
-{4} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_create_volume_without_passing_size [0.012709s] ... ok
-{4} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_delete_invalid_volume_id [0.288459s] ... ok
-{4} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_delete_volume_without_passing_volume_id [0.007424s] ... ok
-{4} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_get_volume_without_passing_volume_id [0.145847s] ... ok
-{4} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_volume_delete_nonexistent_volume_id [0.271204s] ... ok
-{4} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_volume_get_nonexistent_volume_id [0.112596s] ... ok
-{4} tempest.api.volume.admin.test_group_types.GroupTypesTest.test_group_type_create_list_update_show_delete [0.307773s] ... ok
-{4} tempest.api.volume.admin.test_group_types.GroupTypesTest.test_group_type_list_by_optional_params [0.247312s] ... ok
-{10} tempest.api.volume.admin.test_volume_type_access.VolumeTypesAccessTest.test_volume_type_access_add [26.870425s] ... ok
-{10} tempest.api.volume.admin.test_volume_type_access.VolumeTypesAccessTest.test_volume_type_access_list [0.169854s] ... ok
+{5} setUpClass (tempest.api.compute.admin.test_live_migration.LiveMigrationTest) ... SKIPPED: LiveMigrationTest skipped as live-migration is not available
+{4} setUpClass (tempest.api.compute.admin.test_live_migration.LiveMigrationWithoutHostTest) ... SKIPPED: LiveMigrationWithoutHostTest skipped as live-migration is not available
+{2} setUpClass (tempest.api.compute.volumes.test_attach_volume.AttachVolumeMultiAttachTest) ... SKIPPED: Volume multi-attach is not available.
+{7} setUpClass (tempest.api.volume.admin.test_encrypted_volumes_extend.EncryptedVolumesExtendAttachedTest) ... SKIPPED: Attached encrypted volume extend is disabled.
+{14} setUpClass (tempest.api.compute.admin.test_live_migration.LiveAutoBlockMigrationV225Test) ... SKIPPED: LiveAutoBlockMigrationV225Test skipped as live-migration is not available
+{15} setUpClass (tempest.api.compute.admin.test_volumes_negative.UpdateMultiattachVolumeNegativeTest) ... SKIPPED: Volume multi-attach is not available.
+{0} setUpClass (tempest.api.volume.admin.test_snapshot_manage.SnapshotManageAdminTest) ... SKIPPED: Manage snapshot tests are disabled
+{0} setUpClass (tempest.api.volume.test_volumes_backup.VolumesBackupsTest) ... SKIPPED: Cinder backup feature disabled
+{7} tempest.api.volume.admin.test_volume_pools.VolumePoolsAdminTestsJSON.test_get_pools_with_details [0.156982s] ... ok
+{7} tempest.api.volume.admin.test_volume_pools.VolumePoolsAdminTestsJSON.test_get_pools_without_details [0.111778s] ... ok
+{3} tempest.api.volume.admin.test_volume_types_extra_specs.VolumeTypesExtraSpecsTest.test_volume_type_extra_spec_create_get_delete [0.289010s] ... ok
+{3} tempest.api.volume.admin.test_volume_types_extra_specs.VolumeTypesExtraSpecsTest.test_volume_type_extra_specs_list [0.101935s] ... ok
+{3} tempest.api.volume.admin.test_volume_types_extra_specs.VolumeTypesExtraSpecsTest.test_volume_type_extra_specs_update [0.194994s] ... ok
+{7} setUpClass (tempest.api.volume.admin.test_volume_retype.VolumeRetypeWithMigrationTest) ... SKIPPED: Cinder multi-backend feature disabled
+{7} tempest.api.volume.admin.test_volumes_list.VolumesListAdminTestJSON.test_volume_list_param_tenant [2.945105s] ... ok
 {0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_boot_server_from_encrypted_volume_luks ... SKIPPED: Encrypted volume attach is not supported
 {0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_boot_server_from_encrypted_volume_luksv2 ... SKIPPED: Encrypted volume attach is not supported
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_create_invalid_body [0.010969s] ... ok
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_create_none_body [0.010152s] ... ok
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_create_nonexistent_type_id [0.201312s] ... ok
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_delete_nonexistent_volume_type_id [0.013651s] ... ok
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_get_nonexistent_extra_spec_name [0.054491s] ... ok
-{15} tempest.api.compute.admin.test_volume_swap.TestVolumeSwap.test_volume_swap ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2112187 is resolved.
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_get_nonexistent_volume_type_id [0.015650s] ... ok
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_list_nonexistent_volume_type_id [0.015735s] ... ok
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_update_multiple_extra_spec [0.011223s] ... ok
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_update_no_body [0.010600s] ... ok
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_update_none_extra_spec_id [0.024093s] ... ok
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_update_nonexistent_extra_spec_id [0.026619s] ... ok
-{10} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_update_nonexistent_type_id [0.243731s] ... ok
-{5} tempest.api.compute.admin.test_volumes_negative.VolumesAdminNegativeTest.test_update_attached_volume_with_nonexistent_volume_in_body ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2112187 is resolved.
-{10} tempest.api.volume.test_availability_zone.AvailabilityZoneTestJSON.test_get_availability_zone_list [0.099852s] ... ok
-{15} setUpClass (tempest.api.compute.admin.test_volumes_negative.UpdateMultiattachVolumeNegativeTest) ... SKIPPED: Volume multi-attach is not available.
-{5} tempest.api.compute.admin.test_volumes_negative.VolumesAdminNegativeTest.test_update_attached_volume_with_nonexistent_volume_in_uri [13.117901s] ... ok
-{4} tempest.api.volume.admin.test_volume_quotas_negative.VolumeQuotasNegativeTestJSON.test_quota_volume_gigabytes [0.361216s] ... ok
-{4} tempest.api.volume.admin.test_volume_quotas_negative.VolumeQuotasNegativeTestJSON.test_quota_volumes [0.209917s] ... ok
-{4} tempest.api.volume.admin.test_volume_quotas_negative.VolumeQuotasNegativeTestJSON.test_volume_extend_gigabytes_quota_deviation [0.134940s] ... ok
-{15} tempest.api.compute.servers.test_delete_server.DeleteServersTestJSON.test_delete_server_while_in_attached_volume [12.394622s] ... ok
-{15} tempest.api.volume.admin.test_backends_capabilities.BackendsCapabilitiesAdminTestsJSON.test_compare_volume_stats_values [0.069838s] ... ok
-{15} tempest.api.volume.admin.test_backends_capabilities.BackendsCapabilitiesAdminTestsJSON.test_get_capabilities_backend [0.044208s] ... ok
-{7} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_attach_detach_volume_to_instance [10.457151s] ... ok
-{11} tempest.api.compute.admin.test_volume.AttachSCSIVolumeTestJSON.test_attach_scsi_disk_with_config_drive [65.537278s] ... ok
-{4} tempest.api.volume.admin.test_volume_retype.VolumeRetypeWithoutMigrationTest.test_available_volume_retype [33.700902s] ... ok
-{7} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_get_volume_attachment [11.556969s] ... ok
-{7} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_reserve_unreserve_volume [0.403618s] ... ok
-{4} tempest.api.volume.test_extensions.ExtensionsTestJSON.test_list_extensions [0.154946s] ... ok
-{7} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_volume_bootable [0.242082s] ... ok
-{7} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_volume_readonly_update [0.341956s] ... ok
-{10} tempest.api.volume.test_volumes_extend.VolumesExtendAttachedTest.test_extend_attached_volume [57.764203s] ... ok
-{15} tempest.api.volume.admin.test_group_snapshots.GroupSnapshotsTest.test_create_group_from_group_snapshot [34.544297s] ... ok
-{7} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_volume_upload [19.478289s] ... ok
-{12} tempest.api.compute.servers.test_device_tagging.TaggedAttachmentsTest.test_tagged_attachment [91.841663s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_limit [0.188633s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_limit_equals_infinite [0.065342s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_limit_equals_zero [0.029430s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_marker [0.092962s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_offset [0.072280s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_created_at_asc [0.033054s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_created_at_desc [0.024723s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_id_asc [0.066341s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_id_desc [0.052330s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_name_asc [0.066284s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_name_desc [0.062279s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshots_list_details_with_params [0.179917s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshots_list_with_params [0.111507s] ... ok
-{9} tempest.api.compute.admin.test_assisted_volume_snapshots.VolumesAssistedSnapshotsTest.test_volume_assisted_snapshot_create_delete [94.803004s] ... ok
-{14} tempest.api.compute.servers.test_server_rescue.ServerStableDeviceRescueTest.test_stable_device_rescue_disk_virtio_with_volume_attached [118.369718s] ... ok
-{11} tempest.api.compute.servers.test_server_rescue_negative.ServerRescueNegativeTestJSON.test_rescued_vm_attach_volume [9.408959s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_create_snapshot_with_nonexistent_volume_id [0.182406s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_create_snapshot_without_passing_volume_id [0.061124s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_list_snapshot_invalid_param_limit [0.058073s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_list_snapshots_invalid_param_marker [0.015341s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_list_snapshots_invalid_param_sort [0.016110s] ... ok
+{5} tempest.api.compute.admin.test_volume_swap.TestVolumeSwap.test_volume_swap ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2112187 is resolved.
+{4} tempest.api.compute.admin.test_volumes_negative.VolumesAdminNegativeTest.test_update_attached_volume_with_nonexistent_volume_in_body ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2112187 is resolved.
+{7} tempest.api.volume.test_volume_delete_cascade.VolumesDeleteCascade.test_volume_delete_cascade [6.684025s] ... ok
+{7} tempest.api.volume.test_volume_delete_cascade.VolumesDeleteCascade.test_volume_from_snapshot_cascade_delete [8.072450s] ... ok
+{4} tempest.api.compute.admin.test_volumes_negative.VolumesAdminNegativeTest.test_update_attached_volume_with_nonexistent_volume_in_uri [21.573478s] ... ok
+{6} tempest.api.compute.servers.test_delete_server.DeleteServersTestJSON.test_delete_server_while_in_attached_volume [49.287108s] ... ok
+{15} tempest.api.image.v2.test_images_dependency.ImageDependencyTests.test_image_volume_server_snapshot_dependency [74.905326s] ... ok
+{5} tempest.api.volume.admin.test_group_types.GroupTypesTest.test_group_type_create_list_update_show_delete [0.628044s] ... ok
+{5} tempest.api.volume.admin.test_group_types.GroupTypesTest.test_group_type_list_by_optional_params [0.427841s] ... ok
+{3} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_force_detach_volume [28.916253s] ... ok
 {7} tempest.api.volume.test_volumes_snapshots.VolumesSnapshotTestJSON.test_snapshot_backup ... SKIPPED: Cinder backup is disabled
-{2} tempest.api.compute.volumes.test_attach_volume.AttachVolumeShelveTestJSON.test_attach_volume_shelved_or_offload_server [130.624898s] ... ok
-{10} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_volume_from_snapshot_decreasing_size [6.064543s] ... ok
-{1} tempest.api.compute.volumes.test_attach_volume_negative.AttachVolumeNegativeTest.test_attach_attached_volume_to_different_server [145.682929s] ... ok
-{15} tempest.api.volume.admin.test_group_snapshots.GroupSnapshotsTest.test_delete_group_snapshots_following_updated_volumes [43.808525s] ... ok
-{5} tempest.api.compute.servers.test_server_actions.ServerActionsTestOtherB.test_resize_server_revert_with_volume_attached [32.166219s] ... ok
-{0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_bootable_volume_last_snapshot_delete_while_stopped [133.199097s] ... ok
-{14} tempest.api.volume.admin.test_volumes_list.VolumesListAdminTestJSON.test_volume_list_param_tenant [2.821534s] ... ok
-{5} tempest.api.volume.test_volume_absolute_limits.AbsoluteLimitsTests.test_get_volume_absolute_limits [0.347710s] ... ok
-{3} tempest.api.compute.volumes.test_attach_volume.AttachVolumeTestJSON.test_attach_detach_volume [172.518982s] ... ok
-{13} tempest.api.compute.servers.test_server_actions.ServerActionsV293TestJSON.test_rebuild_volume_backed_server [91.084488s] ... ok
-{12} tempest.api.compute.servers.test_server_rescue.ServerBootFromVolumeStableRescueTest.test_stable_device_rescue_bfv_blank_volume [34.868103s] ... ok
-{14} tempest.api.volume.test_volumes_get.VolumesGetTest.test_volume_create_get_update_delete [11.478710s] ... ok
-{8} tempest.api.compute.servers.test_device_tagging.TaggedBootDevicesTest_v242.test_tagged_boot_devices [159.401514s] ... ok
-{13} setUpClass (tempest.api.compute.volumes.test_attach_volume.AttachVolumeMultiAttachTest) ... SKIPPED: Volume multi-attach is not available.
-{5} tempest.api.volume.test_volume_transfers.VolumesTransfersV355Test.test_create_get_list_accept_volume_transfer [8.380297s] ... ok
-{13} tempest.api.volume.admin.test_group_type_specs.GroupTypeSpecsTest.test_group_type_specs_create_show_update_list_delete [0.477322s] ... ok
-{5} tempest.api.volume.test_volume_transfers.VolumesTransfersV355Test.test_create_list_delete_volume_transfer [4.106068s] ... ok
-{15} tempest.api.volume.admin.test_group_snapshots.GroupSnapshotsTest.test_group_snapshot_create_show_list_delete [32.601204s] ... ok
-{13} tempest.api.volume.admin.test_volume_services_negative.VolumeServicesNegativeTest.test_disable_log_reason_with_no_reason [0.036839s] ... ok
-{13} tempest.api.volume.admin.test_volume_services_negative.VolumeServicesNegativeTest.test_disable_service_with_invalid_binary [0.021185s] ... ok
-{13} tempest.api.volume.admin.test_volume_services_negative.VolumeServicesNegativeTest.test_enable_service_with_invalid_host [0.020053s] ... ok
-{13} tempest.api.volume.admin.test_volume_services_negative.VolumeServicesNegativeTest.test_freeze_host_with_invalid_host [0.034103s] ... ok
-{13} tempest.api.volume.admin.test_volume_services_negative.VolumeServicesNegativeTest.test_thaw_host_with_invalid_host [0.031913s] ... ok
-{15} tempest.api.volume.admin.test_volume_hosts.VolumeHostsAdminTestsJSON.test_list_hosts [0.195538s] ... ok
-{15} tempest.api.volume.admin.test_volume_hosts.VolumeHostsAdminTestsJSON.test_show_host [0.264113s] ... ok
-{13} setUpClass (tempest.api.volume.test_volumes_backup.VolumesBackupsTest) ... SKIPPED: Cinder backup feature disabled
-{6} tempest.api.compute.servers.test_server_actions.ServerActionsTestOtherA.test_rebuild_server_with_volume_attached [114.801787s] ... ok
-{15} setUpClass (tempest.api.volume.admin.test_volume_retype.VolumeRetypeWithMigrationTest) ... SKIPPED: Cinder multi-backend feature disabled
-{14} tempest.api.volume.test_volumes_get.VolumesGetTest.test_volume_create_get_update_delete_as_clone [20.164268s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list [0.033047s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_by_name [0.077861s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_details_by_name [0.104486s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_details_pagination [0.415151s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_details_with_multiple_params [0.169111s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_pagination [0.156086s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_param_display_name_and_status [0.085294s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_with_detail_param_display_name_and_status [0.089351s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_with_detail_param_marker [0.103633s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_with_detail_param_metadata [0.074868s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_with_details [0.041003s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_with_param_metadata [0.094091s] ... ok
-{8} tempest.api.compute.volumes.test_volume_snapshots.VolumesSnapshotsTestJSON.test_volume_snapshot_create_get_list_delete [5.793519s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_by_availability_zone [0.118226s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_by_bootable [0.132412s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_by_status [0.227818s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_details_by_availability_zone [0.075404s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_details_by_bootable [0.101100s] ... ok
-{5} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_details_by_status [0.091955s] ... ok
-{7} tempest.api.volume.test_volumes_snapshots.VolumesSnapshotTestJSON.test_snapshot_create_delete_with_volume_in_use [72.191119s] ... ok
-{12} tempest.api.compute.servers.test_server_rescue.ServerBootFromVolumeStableRescueTest.test_stable_device_rescue_bfv_image_volume [32.145452s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_attach_volumes_with_nonexistent_volume_id [10.401418s] ... ok
-{14} tempest.api.volume.test_volumes_get.VolumesGetTest.test_volume_create_get_update_delete_from_image [12.273662s] ... ok
-{7} tempest.api.volume.test_volumes_snapshots.VolumesSnapshotTestJSON.test_snapshot_create_get_list_update_delete [2.592671s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_from_deactivated_image [3.661675s] ... ok
-{14} tempest.api.volume.test_volumes_get.VolumesSummaryTest.test_show_volume_summary [0.145367s] ... ok
-{1} tempest.api.compute.volumes.test_attach_volume_negative.AttachVolumeNegativeTest.test_attach_attached_volume_to_same_server [58.846701s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_from_image_with_decreasing_size [2.156673s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_invalid_size [0.013518s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_nonexistent_snapshot_id [0.041243s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_nonexistent_source_volid [0.023717s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_nonexistent_volume_type [0.020789s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_size_negative [0.011649s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_size_zero [0.015839s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_without_passing_size [0.012171s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_delete_invalid_volume_id [0.020622s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_delete_volume_without_passing_volume_id [0.008494s] ... ok
-{14} setUpClass (cinder_tempest_plugin.api.volume.admin.test_volume_replication_negative.VolumeReplicationNegativeTest) ... SKIPPED: Volume replication feature disabled
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_detach_volumes_with_invalid_volume_id [0.021550s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_get_invalid_volume_id [0.015597s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_get_volume_without_passing_volume_id [0.013567s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_list_volumes_detail_with_invalid_status [0.035210s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_list_volumes_detail_with_nonexistent_name [0.028297s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_list_volumes_with_invalid_status [0.060013s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_list_volumes_with_nonexistent_name [0.051949s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_reserve_volume_with_negative_volume_status [0.228672s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_reserve_volume_with_nonexistent_volume_id [0.028845s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_unreserve_volume_with_nonexistent_volume_id [0.030387s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_update_volume_with_empty_volume_id [0.011772s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_update_volume_with_invalid_volume_id [0.026015s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_update_volume_with_nonexistent_volume_id [0.029541s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_delete_nonexistent_volume_id [0.034439s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_extend_with_None_size [0.016246s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_extend_with_non_number_size [0.011628s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_extend_with_nonexistent_volume_id [0.021750s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_extend_with_size_smaller_than_original_size [0.014092s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_extend_without_passing_volume_id [0.022587s] ... ok
-{13} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_get_nonexistent_volume_id [0.021249s] ... ok
-{14} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_create_snapshot ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2017108 is resolved.
-{14} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_delete_snapshot ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2017108 is resolved.
-{4} tempest.scenario.test_minimum_basic.TestMinimumBasicScenario.test_minimum_basic_instance_hard_reboot_after_vol_snap_deletion [103.339880s] ... ok
-{14} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_force_delete_snapshot [6.394425s] ... ok
-{15} tempest.api.volume.admin.test_volume_types.VolumeTypesTest.test_volume_crud_with_volume_type_and_extra_specs [29.203461s] ... ok
-{15} tempest.api.volume.admin.test_volume_types.VolumeTypesTest.test_volume_type_create_get_delete [0.107690s] ... ok
-{15} tempest.api.volume.admin.test_volume_types.VolumeTypesTest.test_volume_type_encryption_create_get_update_delete [0.376716s] ... ok
-{15} tempest.api.volume.admin.test_volume_types.VolumeTypesTest.test_volume_type_list [0.046510s] ... ok
-{15} tempest.api.volume.admin.test_volume_types.VolumeTypesTest.test_volume_type_update [0.181517s] ... ok
-{14} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_list_snapshots [5.772845s] ... ok
-{14} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_manage_snapshot ... SKIPPED: manage snapshots are disabled
-{0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_bootable_volume_snapshot_stop_start_instance [73.196694s] ... ok
-{10} tempest.scenario.test_server_volume_attachment.TestServerVolumeAttachmentScenario.test_server_detach_rules [70.200257s] ... ok
-{14} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_reset_snapshot_status [6.141903s] ... ok
-{15} tempest.api.volume.test_volume_metadata.VolumesMetadataTest.test_crud_volume_metadata [0.401505s] ... ok
-{8} tempest.api.image.v2.test_images_dependency.ImageDependencyTests.test_image_volume_server_snapshot_dependency [28.402035s] ... ok
-{15} tempest.api.volume.test_volume_metadata.VolumesMetadataTest.test_update_show_volume_metadata_item [0.218479s] ... ok
-{12} tempest.api.volume.admin.test_groups.GroupsV320Test.test_reset_group_status [3.339524s] ... ok
-{11} tempest.api.compute.servers.test_server_rescue_negative.ServerRescueNegativeTestJSON.test_rescued_vm_detach_volume [103.599267s] ... ok
-{12} setUpClass (tempest.api.volume.admin.test_snapshot_manage.SnapshotManageAdminTest) ... SKIPPED: Manage snapshot tests are disabled
-{3} tempest.api.compute.volumes.test_attach_volume.AttachVolumeTestJSON.test_list_get_volume_attachments [66.195158s] ... ok
-{12} tempest.api.volume.admin.test_volume_services.VolumesServicesTestJSON.test_get_service_by_host_name [0.024079s] ... ok
-{12} tempest.api.volume.admin.test_volume_services.VolumesServicesTestJSON.test_get_service_by_service_and_host_name [0.021314s] ... ok
-{12} tempest.api.volume.admin.test_volume_services.VolumesServicesTestJSON.test_get_service_by_service_binary_name [0.015134s] ... ok
-{14} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_show_snapshot [10.094613s] ... ok
-{12} tempest.api.volume.admin.test_volume_services.VolumesServicesTestJSON.test_get_service_by_volume_host_name [3.861729s] ... ok
-{12} tempest.api.volume.admin.test_volume_services.VolumesServicesTestJSON.test_list_services [0.021549s] ... ok
-{12} setUpClass (tempest.scenario.test_volume_backup_restore.TestVolumeBackupRestore) ... SKIPPED: Backup is not enable.
-{14} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_unmanage_snapshot [5.869644s] ... ok
-{14} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_update_snapshot ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2017108 is resolved.
-{14} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_update_snapshot_status ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2017108 is resolved.
-{2} tempest.api.compute.volumes.test_attach_volume.AttachVolumeShelveTestJSON.test_detach_volume_shelved_or_offload_server [112.230173s] ... ok
-{3} tempest.api.volume.admin.test_volume_types_extra_specs.VolumeTypesExtraSpecsTest.test_volume_type_extra_spec_create_get_delete [0.350363s] ... ok
-{3} tempest.api.volume.admin.test_volume_types_extra_specs.VolumeTypesExtraSpecsTest.test_volume_type_extra_specs_list [0.081869s] ... ok
-{14} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_extend_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020261 is resolved.
-{3} tempest.api.volume.admin.test_volume_types_extra_specs.VolumeTypesExtraSpecsTest.test_volume_type_extra_specs_update [0.204120s] ... ok
-{14} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_force_delete_volume [3.808915s] ... ok
-{14} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_reserve_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020261 is resolved.
-{14} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_reset_volume_status [3.587239s] ... ok
-{14} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_retype_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020261 is resolved.
-{14} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_unreserve_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020261 is resolved.
-{14} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_update_volume_readonly ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020261 is resolved.
-{0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_create_server_from_volume_snapshot [30.291871s] ... ok
-{12} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_1 [10.133389s] ... ok
-{2} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_associate_disassociate_qos [0.772430s] ... ok
-{2} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_create_delete_qos_with_back_end_consumer [0.274021s] ... ok
-{2} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_create_delete_qos_with_both_consumer [0.247729s] ... ok
-{3} tempest.api.volume.test_snapshot_metadata.SnapshotMetadataTestJSON.test_crud_snapshot_metadata [0.608758s] ... ok
-{2} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_create_delete_qos_with_front_end_consumer [0.168315s] ... ok
-{2} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_get_qos [0.026220s] ... ok
-{2} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_list_qos [0.024663s] ... ok
-{3} tempest.api.volume.test_snapshot_metadata.SnapshotMetadataTestJSON.test_update_show_snapshot_metadata_item [0.286686s] ... ok
-{2} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_set_unset_qos_key [0.156823s] ... ok
-{6} tempest.api.compute.servers.test_server_actions.ServerActionsTestOtherA.test_resize_volume_backed_server_confirm [68.814800s] ... ok
-{2} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_reset_snapshot_status [0.399932s] ... ok
-{8} tempest.api.volume.admin.test_groups.GroupsTest.test_group_create_show_list_delete [31.524041s] ... ok
-{2} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_snapshot_force_delete_when_snapshot_is_creating [2.566762s] ... ok
-{3} tempest.api.volume.test_volume_transfers.VolumesTransfersV357Test.test_create_get_list_accept_volume_transfer [5.301953s] ... ok
-{6} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_create_volume_type_encryption_nonexistent_type_id [0.223190s] ... ok
-{6} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_create_volume_with_private_volume_type [0.286962s] ... ok
-{6} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_create_with_empty_name [0.010312s] ... ok
-{6} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_create_with_repeated_name [0.132776s] ... ok
-{6} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_delete_nonexistent_type_id [0.020378s] ... ok
-{6} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_get_nonexistent_type_id [0.064090s] ... ok
-{2} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_snapshot_force_delete_when_snapshot_is_deleting [2.450261s] ... ok
-{3} tempest.api.volume.test_volume_transfers.VolumesTransfersV357Test.test_create_list_delete_volume_transfer [3.856221s] ... ok
-{12} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_2 [17.973258s] ... ok
-{2} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_snapshot_force_delete_when_snapshot_is_error [2.573233s] ... ok
-{6} setUpClass (tempest.api.volume.admin.test_volumes_backup.VolumesBackupsAdminTest) ... SKIPPED: Cinder backup feature disabled
-{7} tempest.api.volume.test_volumes_snapshots.VolumesSnapshotTestJSON.test_snapshot_create_offline_delete_online [71.091770s] ... ok
-{2} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_snapshot_force_delete_when_snapshot_is_error_deleting [2.566307s] ... ok
-{2} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_update_snapshot_status [0.531376s] ... ok
-{6} tempest.api.volume.test_image_metadata.VolumesImageMetadata.test_update_show_delete_image_metadata [0.425400s] ... ok
-{1} tempest.api.compute.volumes.test_attach_volume_negative.AttachVolumeNegativeTest.test_delete_attached_volume [75.369187s] ... ok
-{11} tempest.api.compute.servers.test_servers_negative.ServersNegativeTestJSON.test_create_server_from_non_bootable_volume [3.399299s] ... ok
-{9} tempest.api.compute.servers.test_device_tagging.TaggedBootDevicesTest.test_tagged_boot_devices [116.895758s] ... ok
-{7} tempest.api.volume.test_volumes_snapshots.VolumesSnapshotTestJSON.test_volume_from_snapshot [9.921052s] ... ok
-{2} tempest.api.volume.admin.test_user_messages.UserMessagesTest.test_delete_message [2.221818s] ... ok
-{11} tempest.api.compute.servers.test_servers_negative.ServersNegativeTestJSON.test_create_server_invalid_bdm_in_2nd_dict [3.248041s] ... ok
-{2} tempest.api.volume.admin.test_user_messages.UserMessagesTest.test_list_show_messages [1.901592s] ... ok
-{12} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_3 [15.185181s] ... ok
-{2} setUpClass (tempest.api.volume.admin.test_volume_manage.VolumeManageAdminTest) ... SKIPPED: Manage volume tests are disabled
-{2} tempest.api.volume.admin.test_volume_pools.VolumePoolsAdminTestsJSON.test_get_pools_with_details [0.222263s] ... ok
-{2} tempest.api.volume.admin.test_volume_pools.VolumePoolsAdminTestsJSON.test_get_pools_without_details [0.025976s] ... ok
-{6} tempest.api.volume.test_volume_transfers.VolumesTransfersTest.test_create_get_list_accept_volume_transfer [5.275318s] ... ok
-{1} setUpClass (tempest.api.volume.admin.test_multi_backend.VolumeMultiBackendTest) ... SKIPPED: Cinder multi-backend feature disabled
+{3} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_volume_force_delete_when_volume_is_attaching [4.061929s] ... ok
+{9} tempest.api.compute.servers.test_servers_negative.ServersNegativeTestJSON.test_create_server_from_non_bootable_volume [3.641506s] ... ok
+{3} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_volume_force_delete_when_volume_is_creating [3.828352s] ... ok
+{9} tempest.api.compute.servers.test_servers_negative.ServersNegativeTestJSON.test_create_server_invalid_bdm_in_2nd_dict [3.099160s] ... ok
+{5} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_reset_snapshot_status [0.419775s] ... ok
+{3} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_volume_force_delete_when_volume_is_error [3.821123s] ... ok
+{12} tempest.api.compute.servers.test_server_rescue.ServerBootFromVolumeStableRescueTest.test_stable_device_rescue_bfv_blank_volume [70.745317s] ... ok
+{5} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_snapshot_force_delete_when_snapshot_is_creating [2.573786s] ... ok
+{5} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_snapshot_force_delete_when_snapshot_is_deleting [2.499452s] ... ok
+{3} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_volume_force_delete_when_volume_is_maintenance [3.798193s] ... ok
+{5} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_snapshot_force_delete_when_snapshot_is_error [2.525158s] ... ok
+{3} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_volume_reset_status [4.427216s] ... ok
+{5} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_snapshot_force_delete_when_snapshot_is_error_deleting [2.745586s] ... ok
+{5} tempest.api.volume.admin.test_snapshots_actions.SnapshotsActionsTest.test_update_snapshot_status [0.459690s] ... ok
+{9} tempest.api.volume.admin.test_group_type_specs.GroupTypeSpecsTest.test_group_type_specs_create_show_update_list_delete [0.700515s] ... ok
+{5} tempest.api.volume.admin.test_volume_hosts.VolumeHostsAdminTestsJSON.test_list_hosts [0.305683s] ... ok
+{5} tempest.api.volume.admin.test_volume_hosts.VolumeHostsAdminTestsJSON.test_show_host [0.222070s] ... ok
+{3} tempest.api.volume.test_availability_zone.AvailabilityZoneTestJSON.test_get_availability_zone_list [0.102817s] ... ok
+{5} tempest.api.volume.test_snapshot_metadata.SnapshotMetadataTestJSON.test_crud_snapshot_metadata [0.568686s] ... ok
+{5} tempest.api.volume.test_snapshot_metadata.SnapshotMetadataTestJSON.test_update_show_snapshot_metadata_item [0.367475s] ... ok
+{11} tempest.api.compute.admin.test_volume.AttachSCSIVolumeTestJSON.test_attach_scsi_disk_with_config_drive [88.313994s] ... ok
+{8} tempest.api.compute.admin.test_assisted_volume_snapshots.VolumesAssistedSnapshotsTest.test_volume_assisted_snapshot_create_delete [77.220734s] ... ok
+{15} tempest.api.volume.admin.test_groups.GroupsV314Test.test_create_group_from_group [40.464941s] ... ok
+{3} tempest.api.volume.test_image_metadata.VolumesImageMetadata.test_update_show_delete_image_metadata [0.446478s] ... ok
+{15} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_delete_quota [0.423995s] ... ok
+{15} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_list_default_quotas [0.044417s] ... ok
+{15} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_list_quotas [0.052521s] ... ok
+{12} tempest.api.compute.servers.test_server_rescue.ServerBootFromVolumeStableRescueTest.test_stable_device_rescue_bfv_image_volume [42.467971s] ... ok
+{15} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_quota_usage [4.027024s] ... ok
+{13} tempest.api.compute.servers.test_device_tagging.TaggedAttachmentsTest.test_tagged_attachment [99.386857s] ... ok
+{3} tempest.api.volume.test_volume_transfers.VolumesTransfersV357Test.test_create_get_list_accept_volume_transfer [5.321840s] ... ok
+{14} tempest.api.compute.servers.test_server_actions.ServerActionsTestOtherB.test_resize_server_revert_with_volume_attached [32.181593s] ... ok
+{15} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_quota_usage_after_volume_transfer [4.439270s] ... ok
+{15} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_show_quota_usage [0.044306s] ... ok
+{15} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_update_all_quota_resources_for_tenant [0.229138s] ... ok
+{3} tempest.api.volume.test_volume_transfers.VolumesTransfersV357Test.test_create_list_delete_volume_transfer [3.797794s] ... ok
+{9} tempest.api.volume.admin.test_groups.GroupsTest.test_group_create_show_list_delete [33.441156s] ... ok
+{15} tempest.api.volume.test_extensions.ExtensionsTestJSON.test_list_extensions [0.206101s] ... ok
+{8} setUpClass (tempest.api.compute.admin.test_volume_swap.TestMultiAttachVolumeSwap) ... SKIPPED: Volume multi-attach is not available.
+{0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_bootable_volume_last_snapshot_delete_while_stopped [111.878230s] ... ok
+{15} tempest.api.volume.test_volumes_get.VolumesSummaryTest.test_show_volume_summary [0.222617s] ... ok
+{5} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_attach_detach_volume_to_instance [15.487608s] ... ok
+{13} tempest.api.compute.volumes.test_volume_snapshots.VolumesSnapshotsTestJSON.test_volume_snapshot_create_get_list_delete [4.379278s] ... ok
+{1} tempest.api.compute.volumes.test_attach_volume_negative.AttachVolumeNegativeTest.test_attach_attached_volume_to_different_server [151.830820s] ... ok
+{13} tempest.api.volume.admin.test_groups.GroupsV320Test.test_reset_group_status [2.950019s] ... ok
+{7} tempest.api.volume.test_volumes_snapshots.VolumesSnapshotTestJSON.test_snapshot_create_delete_with_volume_in_use [84.911798s] ... ok
+{7} tempest.api.volume.test_volumes_snapshots.VolumesSnapshotTestJSON.test_snapshot_create_get_list_update_delete [2.443341s] ... ok
+{5} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_get_volume_attachment [19.025339s] ... ok
+{5} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_reserve_unreserve_volume [0.149877s] ... ok
+{5} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_volume_bootable [0.149584s] ... ok
+{5} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_volume_readonly_update [0.255454s] ... ok
+{9} tempest.api.volume.admin.test_groups.GroupsTest.test_group_update [34.349936s] ... ok
+{2} tempest.api.compute.volumes.test_attach_volume.AttachVolumeShelveTestJSON.test_attach_volume_shelved_or_offload_server [163.690750s] ... ok
+{9} tempest.api.volume.admin.test_volume_services.VolumesServicesTestJSON.test_get_service_by_host_name [0.049897s] ... ok
+{9} tempest.api.volume.admin.test_volume_services.VolumesServicesTestJSON.test_get_service_by_service_and_host_name [0.025193s] ... ok
+{9} tempest.api.volume.admin.test_volume_services.VolumesServicesTestJSON.test_get_service_by_service_binary_name [0.025991s] ... ok
+{10} tempest.api.compute.servers.test_device_tagging.TaggedBootDevicesTest.test_tagged_boot_devices [146.070330s] ... ok
+{9} tempest.api.volume.admin.test_volume_services.VolumesServicesTestJSON.test_get_service_by_volume_host_name [4.003277s] ... ok
+{9} tempest.api.volume.admin.test_volume_services.VolumesServicesTestJSON.test_list_services [0.016422s] ... ok
+{5} tempest.api.volume.test_volumes_actions.VolumesActionsTest.test_volume_upload [20.660335s] ... ok
+{12} tempest.api.compute.servers.test_server_rescue_negative.ServerRescueNegativeTestJSON.test_rescued_vm_attach_volume [9.653316s] ... ok
+{9} tempest.api.volume.admin.test_volume_snapshot_quotas_negative.VolumeSnapshotQuotasNegativeTestJSON.test_quota_volume_gigabytes_snapshots [0.237138s] ... ok
+{9} tempest.api.volume.admin.test_volume_snapshot_quotas_negative.VolumeSnapshotQuotasNegativeTestJSON.test_quota_volume_snapshots [0.112369s] ... ok
+{13} tempest.api.volume.admin.test_volume_type_access.VolumeTypesAccessTest.test_volume_type_access_add [27.852621s] ... ok
+{13} tempest.api.volume.admin.test_volume_type_access.VolumeTypesAccessTest.test_volume_type_access_list [0.288584s] ... ok
+{13} setUpClass (tempest.api.volume.test_volumes_backup.VolumesBackupsV39Test) ... SKIPPED: Cinder backup feature disabled
+{9} setUpClass (tempest.api.volume.admin.test_volumes_backup.VolumesBackupsAdminTest) ... SKIPPED: Cinder backup feature disabled
+{10} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_invalid_size [0.262982s] ... ok
+{10} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_size_zero [0.017016s] ... ok
+{10} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_create_volume_without_passing_size [0.012324s] ... ok
+{10} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_delete_invalid_volume_id [0.032473s] ... ok
+{10} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_delete_volume_without_passing_volume_id [0.007665s] ... ok
+{10} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_get_volume_without_passing_volume_id [0.177967s] ... ok
+{10} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_volume_delete_nonexistent_volume_id [0.041149s] ... ok
+{10} tempest.api.compute.volumes.test_volumes_negative.VolumesNegativeTest.test_volume_get_nonexistent_volume_id [0.048561s] ... ok
+{10} tempest.api.volume.admin.test_backends_capabilities.BackendsCapabilitiesAdminTestsJSON.test_compare_volume_stats_values [0.095008s] ... ok
+{10} tempest.api.volume.admin.test_backends_capabilities.BackendsCapabilitiesAdminTestsJSON.test_get_capabilities_backend [0.058357s] ... ok
+{5} tempest.api.volume.test_volumes_extend.VolumesExtendTest.test_volume_extend [10.751172s] ... ok
+{13} tempest.api.volume.test_volumes_get.VolumesGetTest.test_volume_create_get_update_delete [7.875870s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list [0.040654s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_by_name [0.064004s] ... ok
+{10} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_create_volume_type_encryption_nonexistent_type_id [3.196135s] ... ok
+{10} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_create_volume_with_private_volume_type [0.200052s] ... ok
+{10} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_create_with_empty_name [0.013465s] ... ok
+{10} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_create_with_repeated_name [0.119599s] ... ok
+{10} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_delete_nonexistent_type_id [0.021829s] ... ok
+{10} tempest.api.volume.admin.test_volume_types_negative.VolumeTypesNegativeTest.test_get_nonexistent_type_id [0.044224s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_details_by_name [2.361327s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_details_pagination [2.273786s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_details_with_multiple_params [0.150005s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_pagination [0.136374s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_param_display_name_and_status [0.062280s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_with_detail_param_display_name_and_status [0.080524s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_with_detail_param_marker [0.093734s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_with_detail_param_metadata [0.100197s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_with_details [0.051368s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volume_list_with_param_metadata [0.028432s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_by_availability_zone [0.123601s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_by_bootable [0.117668s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_by_status [0.123168s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_details_by_availability_zone [0.066101s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_details_by_bootable [0.040069s] ... ok
+{9} tempest.api.volume.test_volumes_list.VolumesListTestJSON.test_volumes_list_details_by_status [0.039774s] ... ok
+{5} tempest.api.volume.test_volumes_extend.VolumesExtendTest.test_volume_extend_when_volume_has_snapshot [8.045942s] ... ok
+{10} tempest.api.volume.test_volume_transfers.VolumesTransfersV355Test.test_create_get_list_accept_volume_transfer [5.321235s] ... ok
+{10} tempest.api.volume.test_volume_transfers.VolumesTransfersV355Test.test_create_list_delete_volume_transfer [4.010818s] ... ok
+{0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_bootable_volume_snapshot_stop_start_instance [80.100234s] ... ok
+{13} tempest.api.volume.test_volumes_get.VolumesGetTest.test_volume_create_get_update_delete_as_clone [19.207128s] ... ok
+{1} tempest.api.compute.volumes.test_attach_volume_negative.AttachVolumeNegativeTest.test_attach_attached_volume_to_same_server [69.634926s] ... ok
+{7} tempest.api.volume.test_volumes_snapshots.VolumesSnapshotTestJSON.test_snapshot_create_offline_delete_online [70.006818s] ... ok
+{13} tempest.api.volume.test_volumes_get.VolumesGetTest.test_volume_create_get_update_delete_from_image [12.244882s] ... ok
+{7} tempest.api.volume.test_volumes_snapshots.VolumesSnapshotTestJSON.test_volume_from_snapshot [10.153515s] ... ok
+{0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_create_server_from_volume_snapshot [24.923157s] ... ok
+{7} tempest.api.volume.test_volumes_snapshots.VolumesSnapshotTestJSON.test_volume_from_snapshot_no_size [9.105927s] ... ok
+{4} tempest.api.compute.volumes.test_attach_volume.AttachVolumeTestJSON.test_attach_detach_volume [147.414939s] ... ok
+{9} tempest.scenario.test_snapshots_with_add_location.TestImageHashVerification.test_volume_upload_image_hash_verification [17.706296s] ... ok
+{14} tempest.api.compute.servers.test_server_actions.ServerActionsV293TestJSON.test_rebuild_volume_backed_server [84.324598s] ... ok
+{6} tempest.api.compute.servers.test_server_actions.ServerActionsTestOtherA.test_rebuild_server_with_volume_attached [140.459448s] ... ok
+{3} tempest.scenario.test_minimum_basic.TestMinimumBasicScenario.test_minimum_basic_instance_hard_reboot_after_vol_snap_deletion [119.008717s] ... ok
+{11} tempest.api.compute.servers.test_device_tagging.TaggedBootDevicesTest_v242.test_tagged_boot_devices [134.655508s] ... ok
+{8} tempest.api.compute.servers.test_server_rescue.ServerStableDeviceRescueTest.test_stable_device_rescue_disk_virtio_with_volume_attached [127.952577s] ... ok
+{12} tempest.api.compute.servers.test_server_rescue_negative.ServerRescueNegativeTestJSON.test_rescued_vm_detach_volume [98.381735s] ... ok
+{1} tempest.api.compute.volumes.test_attach_volume_negative.AttachVolumeNegativeTest.test_delete_attached_volume [56.499621s] ... ok
+{7} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_dep_chain [28.745488s] ... ok
+{15} tempest.scenario.test_shelve_instance.TestShelveInstance.test_shelve_volume_backed_instance [126.299150s] ... ok
+{8} tempest.api.volume.admin.test_volume_quota_classes.VolumeQuotaClassesTest.test_show_default_quota [0.186602s] ... ok
+{8} tempest.api.volume.admin.test_volume_quota_classes.VolumeQuotaClassesTest.test_update_default_quota [1.027339s] ... ok
 {1} setUpClass (tempest.api.volume.admin.test_volume_retype.VolumeRetypeMultiattachTest) ... SKIPPED: Volume multi-attach is not available.
-{1} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectMemberTests39) ... SKIPPED: Cinder backup feature disabled
-{7} tempest.api.volume.test_volumes_snapshots.VolumesSnapshotTestJSON.test_volume_from_snapshot_no_size [8.690124s] ... ok
-{12} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectAdminTests.test_delete_message [1.896109s] ... ok
-{2} tempest.api.volume.test_versions.VersionsTest.test_list_versions [0.022038s] ... ok
-{12} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectAdminTests.test_list_messages [1.599185s] ... ok
-{2} tempest.api.volume.test_versions.VersionsTest.test_show_version [0.119505s] ... ok
-{6} tempest.api.volume.test_volume_transfers.VolumesTransfersTest.test_create_list_delete_volume_transfer [3.748275s] ... ok
-{2} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectAdminTests39) ... SKIPPED: Cinder backup feature disabled
-{12} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectAdminTests.test_show_message [1.781014s] ... ok
+{1} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectMemberTests33) ... SKIPPED: Cinder backup feature disabled
+{1} setUpClass (cinder_tempest_plugin.scenario.test_volume_concurrency.ConcurrentVolumeActionsTest) ... SKIPPED: Concurrency tests are disabled.
+{11} tempest.api.volume.test_volumes_clone_negative.VolumesCloneNegativeTest.test_create_from_volume_decreasing_size [4.085016s] ... ok
+{11} setUpClass (tempest.scenario.test_encrypted_cinder_volumes.TestEncryptedCinderVolumes) ... SKIPPED: Encrypted volume attach is not supported
+{2} tempest.api.compute.volumes.test_attach_volume.AttachVolumeShelveTestJSON.test_detach_volume_shelved_or_offload_server [122.165434s] ... ok
+{7} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_dep_chain_2 [13.374972s] ... ok
+{11} cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromSourceVolumeTest.test_create_multiple_volume_from_source_volume [4.931939s] ... ok
+{2} setUpClass (tempest.api.volume.admin.test_volume_manage.VolumeManageAdminTest) ... SKIPPED: Manage volume tests are disabled
+{2} tempest.api.volume.test_versions.VersionsTest.test_list_versions [0.022656s] ... ok
+{2} tempest.api.volume.test_versions.VersionsTest.test_show_version [0.136742s] ... ok
+{10} tempest.api.volume.test_volumes_extend.VolumesExtendAttachedTest.test_extend_attached_volume [58.611148s] ... ok
+{15} cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromImageTest.test_create_from_image_multiple [5.715295s] ... ok
+{2} setUpClass (cinder_tempest_plugin.scenario.test_encrypted_volume_transfer.TransferEncryptedVolumeTest) ... SKIPPED: Encrypted volume attach is not supported
+{12} tempest.api.compute.volumes.test_volumes_get.VolumesGetTestJSON.test_volume_create_get_delete [3.916579s] ... ok
+{7} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_source_snapshot [7.102411s] ... ok
+{15} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectAdminTests39) ... SKIPPED: Cinder backup feature disabled
+{4} tempest.api.compute.volumes.test_attach_volume.AttachVolumeTestJSON.test_list_get_volume_attachments [62.008794s] ... ok
+{7} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_source_volume [18.255459s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_attach_volumes_with_nonexistent_volume_id [7.800565s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_from_deactivated_image [2.332287s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_from_image_with_decreasing_size [1.449678s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_invalid_size [0.011445s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_nonexistent_snapshot_id [0.018494s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_nonexistent_source_volid [0.022839s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_nonexistent_volume_type [0.019687s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_size_negative [0.011692s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_with_size_zero [0.025345s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_create_volume_without_passing_size [0.014814s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_delete_invalid_volume_id [0.020072s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_delete_volume_without_passing_volume_id [0.018052s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_detach_volumes_with_invalid_volume_id [0.018229s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_get_invalid_volume_id [0.017217s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_get_volume_without_passing_volume_id [0.007796s] ... ok
+{7} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_create_snapshot ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2017108 is resolved.
+{7} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_delete_snapshot ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2017108 is resolved.
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_list_volumes_detail_with_invalid_status [0.047141s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_list_volumes_detail_with_nonexistent_name [0.127238s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_list_volumes_with_invalid_status [0.019036s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_list_volumes_with_nonexistent_name [0.029145s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_reserve_volume_with_negative_volume_status [0.097674s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_reserve_volume_with_nonexistent_volume_id [0.019144s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_unreserve_volume_with_nonexistent_volume_id [0.023302s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_update_volume_with_empty_volume_id [0.020524s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_update_volume_with_invalid_volume_id [0.023283s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_update_volume_with_nonexistent_volume_id [0.022375s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_delete_nonexistent_volume_id [0.018004s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_extend_with_None_size [0.014670s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_extend_with_non_number_size [0.012516s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_extend_with_nonexistent_volume_id [0.021339s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_extend_with_size_smaller_than_original_size [0.011785s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_extend_without_passing_volume_id [0.018168s] ... ok
+{10} tempest.api.volume.test_volumes_negative.VolumesNegativeTest.test_volume_get_nonexistent_volume_id [0.020807s] ... ok
+{11} cinder_tempest_plugin.api.volume.test_volume_revert.VolumeRevertTests.test_volume_revert_to_snapshot [23.740262s] ... ok
+{7} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_force_delete_snapshot [6.031694s] ... ok
+{11} cinder_tempest_plugin.api.volume.test_volume_revert.VolumeRevertTests.test_volume_revert_to_snapshot_after_extended_negative [5.740454s] ... ok
+{6} tempest.api.compute.servers.test_server_actions.ServerActionsTestOtherA.test_resize_volume_backed_server_confirm [65.329842s] ... ok
+{7} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_list_snapshots [5.620477s] ... ok
+{7} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_manage_snapshot ... SKIPPED: manage snapshots are disabled
+{14} tempest.api.volume.admin.test_group_snapshots.GroupSnapshotsTest.test_create_group_from_group_snapshot [72.485872s] ... ok
+{11} cinder_tempest_plugin.rbac.v3.test_capabilities.ProjectAdminTests.test_get_capabilities [0.257507s] ... ok
+{7} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_reset_snapshot_status [5.712307s] ... ok
+{11} cinder_tempest_plugin.rbac.v3.test_capabilities.ProjectMemberTests.test_get_capabilities [0.257830s] ... ok
+{7} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_show_snapshot [5.838595s] ... ok
+{4} tempest.api.volume.admin.test_group_snapshots.GroupSnapshotsV319Test.test_reset_group_snapshot_status [33.745819s] ... ok
+{11} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_create_snapshot [5.788686s] ... ok
+{6} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list [0.194366s] ... ok
+{7} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_unmanage_snapshot [5.687513s] ... ok
+{7} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_update_snapshot ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2017108 is resolved.
+{7} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectReaderTests.test_update_snapshot_status ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2017108 is resolved.
+{6} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list_param_limit [0.063174s] ... ok
+{0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_image_defined_boot_from_volume [112.859606s] ... ok
+{6} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list_param_offset_and_limit [0.129945s] ... ok
+{6} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list_with_detail_param_limit [0.051517s] ... ok
+{6} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list_with_detail_param_offset_and_limit [0.104359s] ... ok
+{6} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list_with_details [0.052115s] ... ok
+{4} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_associate_disassociate_qos [0.751093s] ... ok
+{4} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_create_delete_qos_with_back_end_consumer [0.204963s] ... ok
+{4} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_create_delete_qos_with_both_consumer [0.134511s] ... ok
+{4} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_create_delete_qos_with_front_end_consumer [0.140400s] ... ok
+{4} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_get_qos [0.022166s] ... ok
+{4} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_list_qos [0.013927s] ... ok
+{4} tempest.api.volume.admin.test_qos.QosSpecsTestJSON.test_set_unset_qos_key [0.122436s] ... ok
+{7} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectMemberTests.test_delete_message [1.814192s] ... ok
+{11} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_delete_snapshot [5.723045s] ... ok
+{7} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectMemberTests.test_list_messages [1.454939s] ... ok
+{8} tempest.api.volume.admin.test_volume_types.VolumeTypesTest.test_volume_crud_with_volume_type_and_extra_specs [68.909950s] ... ok
+{8} tempest.api.volume.admin.test_volume_types.VolumeTypesTest.test_volume_type_create_get_delete [0.110485s] ... ok
+{8} tempest.api.volume.admin.test_volume_types.VolumeTypesTest.test_volume_type_encryption_create_get_update_delete [0.345738s] ... ok
+{8} tempest.api.volume.admin.test_volume_types.VolumeTypesTest.test_volume_type_list [0.053735s] ... ok
+{4} tempest.api.volume.admin.test_user_messages.UserMessagesTest.test_delete_message [1.863187s] ... ok
+{8} tempest.api.volume.admin.test_volume_types.VolumeTypesTest.test_volume_type_update [0.179823s] ... ok
+{7} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectMemberTests.test_show_message [1.490643s] ... ok
+{4} tempest.api.volume.admin.test_user_messages.UserMessagesTest.test_list_show_messages [1.625839s] ... ok
+{11} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_force_delete_snapshot [5.684404s] ... ok
+{4} tempest.api.volume.admin.test_volume_services_negative.VolumeServicesNegativeTest.test_disable_log_reason_with_no_reason [0.044511s] ... ok
+{4} tempest.api.volume.admin.test_volume_services_negative.VolumeServicesNegativeTest.test_disable_service_with_invalid_binary [0.040677s] ... ok
+{4} tempest.api.volume.admin.test_volume_services_negative.VolumeServicesNegativeTest.test_enable_service_with_invalid_host [0.024084s] ... ok
+{4} tempest.api.volume.admin.test_volume_services_negative.VolumeServicesNegativeTest.test_freeze_host_with_invalid_host [0.024017s] ... ok
+{4} tempest.api.volume.admin.test_volume_services_negative.VolumeServicesNegativeTest.test_thaw_host_with_invalid_host [0.017452s] ... ok
+{8} tempest.api.volume.test_volume_metadata.VolumesMetadataTest.test_crud_volume_metadata [0.377614s] ... ok
+{8} tempest.api.volume.test_volume_metadata.VolumesMetadataTest.test_update_show_volume_metadata_item [0.204661s] ... ok
+{6} tempest.api.volume.admin.test_volume_quotas_negative.VolumeQuotasNegativeTestJSON.test_quota_volume_gigabytes [0.367983s] ... ok
+{6} tempest.api.volume.admin.test_volume_quotas_negative.VolumeQuotasNegativeTestJSON.test_quota_volumes [0.222253s] ... ok
+{6} tempest.api.volume.admin.test_volume_quotas_negative.VolumeQuotasNegativeTestJSON.test_volume_extend_gigabytes_quota_deviation [0.144937s] ... ok
+{11} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_list_snapshots [5.679365s] ... ok
+{11} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_manage_snapshot ... SKIPPED: manage snapshots are disabled
+{3} tempest.scenario.test_minimum_basic.TestMinimumBasicScenario.test_minimum_basic_scenario [98.144143s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_create_invalid_body [0.014052s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_create_none_body [0.012008s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_create_nonexistent_type_id [0.047689s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_delete_nonexistent_volume_type_id [0.014390s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_get_nonexistent_extra_spec_name [0.072924s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_get_nonexistent_volume_type_id [0.017807s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_list_nonexistent_volume_type_id [0.019510s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_update_multiple_extra_spec [0.013291s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_update_no_body [0.012274s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_update_none_extra_spec_id [0.031625s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_update_nonexistent_extra_spec_id [0.025434s] ... ok
+{6} tempest.api.volume.admin.test_volume_types_extra_specs_negative.ExtraSpecsNegativeTest.test_update_nonexistent_type_id [0.021452s] ... ok
+{11} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_reset_snapshot_status [5.696572s] ... ok
+{4} tempest.api.volume.test_volume_transfers.VolumesTransfersTest.test_create_get_list_accept_volume_transfer [4.750890s] ... ok
+{14} tempest.api.volume.admin.test_group_snapshots.GroupSnapshotsTest.test_delete_group_snapshots_following_updated_volumes [39.146004s] ... ok
+{3} setUpClass (cinder_tempest_plugin.api.volume.admin.test_volume_replication_negative.VolumeReplicationNegativeTest) ... SKIPPED: Volume replication feature disabled
+{3} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectReaderTests39) ... SKIPPED: Cinder backup feature disabled
+{3} cinder_tempest_plugin.rbac.v3.test_capabilities.ProjectReaderTests.test_get_capabilities [0.259926s] ... ok
+{12} tempest.scenario.test_server_volume_attachment.TestServerVolumeAttachmentScenario.test_server_detach_rules [61.512312s] ... ok
+{4} tempest.api.volume.test_volume_transfers.VolumesTransfersTest.test_create_list_delete_volume_transfer [3.600808s] ... ok
+{11} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_show_snapshot [5.688130s] ... ok
+{6} tempest.api.volume.test_volume_absolute_limits.AbsoluteLimitsTests.test_get_volume_absolute_limits [0.231995s] ... ok
+{6} setUpClass (tempest.scenario.test_volume_migrate_attached.TestVolumeMigrateRetypeAttached) ... SKIPPED: Cinder multi-backend feature disabled
+{3} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectAdminTests.test_delete_message [1.567781s] ... ok
+{11} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_unmanage_snapshot [5.702637s] ... ok
+{3} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectAdminTests.test_list_messages [1.459106s] ... ok
+{12} setUpClass (cinder_tempest_plugin.api.volume.admin.test_volume_backup.VolumesBackupsTest) ... SKIPPED: Cinder backup feature disabled
+{12} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectReaderTests33) ... SKIPPED: Cinder backup feature disabled
+{12} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_extend_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020261 is resolved.
+{3} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectAdminTests.test_show_message [1.506411s] ... ok
+{8} tempest.api.volume.test_volumes_clone.VolumesCloneTest.test_create_from_bootable_volume [20.111113s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_limit [0.133673s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_limit_equals_infinite [0.053776s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_limit_equals_zero [0.018791s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_marker [0.051118s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_offset [0.067690s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_created_at_asc [0.033927s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_created_at_desc [0.018229s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_id_asc [0.026989s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_id_desc [0.028384s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_name_asc [0.035508s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshot_list_param_sort_name_desc [0.031179s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshots_list_details_with_params [0.090525s] ... ok
+{12} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_force_delete_volume [3.692481s] ... ok
+{12} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_reserve_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020261 is resolved.
+{11} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_update_snapshot [5.656099s] ... ok
+{4} tempest.api.volume.test_volumes_snapshots_list.VolumesSnapshotListTestJSON.test_snapshots_list_with_params [2.795995s] ... ok
+{10} tempest.scenario.test_server_volume_attachment.TestServerVolumeAttachScenarioOldVersion.test_old_versions_reject [53.370021s] ... ok
+{12} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_reset_volume_status [3.445836s] ... ok
+{12} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_retype_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020261 is resolved.
+{12} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_unreserve_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020261 is resolved.
+{12} cinder_tempest_plugin.rbac.v3.test_volume_actions.ProjectReaderTests.test_update_volume_readonly ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020261 is resolved.
 {12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_create_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020113 is resolved.
 {12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_delete_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020113 is resolved.
-{11} tempest.api.compute.volumes.test_volumes_get.VolumesGetTestJSON.test_volume_create_get_delete [2.955365s] ... ok
-{12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_list_volumes [3.820218s] ... ok
-{12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_list_volumes_detail [3.691435s] ... ok
+{11} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_update_snapshot_status [5.753355s] ... ok
+{5} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPatternV346.test_instance_boot_after_snapshot_deletion [174.820843s] ... ok
+{4} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectAdminTests33) ... SKIPPED: Cinder backup feature disabled
+{11} setUpClass (cinder_tempest_plugin.scenario.test_volume_multiattach.VolumeMultiattachTests) ... SKIPPED: Volume multi-attach is not available.
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_create_encryption_type [0.120549s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_create_or_update_extra_specs_for_volume_type [0.067074s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_create_volume_type [0.016430s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_delete_encryption_type [0.087468s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_delete_extra_spec_for_volume_type [0.044665s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_delete_volume_type [0.044289s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_list_all_extra_specs_for_volume_type [0.021090s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_list_volume_types [0.051289s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_show_default_volume_type ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2016402 is resolved.
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_show_encryption_spec_item [0.011768s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_show_encryption_type [0.011256s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_show_extra_spec_for_volume_type [0.037020s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_show_volume_type_detail [0.019015s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_update_encryption_type [0.010886s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_update_extra_spec_for_volume_type [0.012840s] ... ok
+{4} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_update_volume_type [0.011755s] ... ok
+{12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_list_volumes [3.674675s] ... ok
+{10} setUpClass (tempest.scenario.test_volume_backup_restore.TestVolumeBackupRestore) ... SKIPPED: Backup is not enable.
+{10} setUpClass (cinder_tempest_plugin.api.volume.admin.test_consistencygroups.ConsistencyGroupsV2Test) ... SKIPPED: Cinder consistency group feature disabled
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_create_encryption_type [0.080210s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_create_or_update_extra_specs_for_volume_type [0.111760s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_create_volume_type [0.056379s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_delete_encryption_type [0.078699s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_delete_extra_spec_for_volume_type [0.057630s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_delete_volume_type [0.074075s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_list_all_extra_specs_for_volume_type [0.014156s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_list_volume_types [0.042185s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_show_default_volume_type ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2016402 is resolved.
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_show_encryption_spec_item [0.015176s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_show_encryption_type [0.017347s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_show_extra_spec_for_volume_type [0.035874s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_show_volume_type_detail [0.017184s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_update_encryption_type [0.032221s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_update_extra_spec_for_volume_type [0.035541s] ... ok
+{9} tempest.scenario.test_stamp_pattern.TestStampPattern.test_stamp_pattern [124.546532s] ... ok
+{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_update_volume_type [0.023327s] ... ok
+{8} tempest.api.volume.test_volumes_clone.VolumesCloneTest.test_create_from_volume [13.199642s] ... ok
+{12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_list_volumes_detail [3.429274s] ... ok
 {12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_set_bootable_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020113 is resolved.
-{3} tempest.scenario.test_snapshots_with_add_location.TestImageHashVerification.test_volume_upload_image_hash_verification [14.799993s] ... ok
-{9} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list [0.205359s] ... ok
-{9} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list_param_limit [0.059856s] ... ok
-{9} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list_param_offset_and_limit [0.083172s] ... ok
-{9} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list_with_detail_param_limit [0.041519s] ... ok
-{9} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list_with_detail_param_offset_and_limit [0.092416s] ... ok
-{9} tempest.api.compute.volumes.test_volumes_list.VolumesTestJSON.test_volume_list_with_details [0.045785s] ... ok
-{6} tempest.api.volume.test_volumes_extend.VolumesExtendTest.test_volume_extend [10.445019s] ... ok
-{12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_show_volume [3.512244s] ... ok
-{4} tempest.scenario.test_minimum_basic.TestMinimumBasicScenario.test_minimum_basic_scenario [100.427235s] ... ok
-{12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_show_volume_summary [3.491524s] ... ok
-{12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_update_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020113 is resolved.
-{3} setUpClass (tempest.scenario.test_volume_migrate_attached.TestVolumeMigrateRetypeAttached) ... SKIPPED: Cinder multi-backend feature disabled
-{3} setUpClass (cinder_tempest_plugin.api.volume.admin.test_volume_replication.VolumeReplicationTest) ... SKIPPED: Volume replication feature disabled
-{6} tempest.api.volume.test_volumes_extend.VolumesExtendTest.test_volume_extend_when_volume_has_snapshot [8.164281s] ... ok
-{8} tempest.api.volume.admin.test_groups.GroupsTest.test_group_update [51.778296s] ... ok
-{3} cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromImageTest.test_create_from_image_multiple [3.608901s] ... ok
-{3} cinder_tempest_plugin.rbac.v3.test_capabilities.ProjectAdminTests.test_get_capabilities [0.177182s] ... ok
-{13} tempest.scenario.test_shelve_instance.TestShelveInstance.test_shelve_volume_backed_instance [107.105224s] ... ok
-{11} tempest.api.volume.admin.test_group_snapshots.GroupSnapshotsV319Test.test_reset_group_snapshot_status [37.143316s] ... ok
-{6} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_dep_chain [23.192114s] ... ok
-{8} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_force_detach_volume [11.295981s] ... ok
-{11} setUpClass (tempest.api.volume.test_volumes_backup.VolumesBackupsV39Test) ... SKIPPED: Cinder backup feature disabled
-{8} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_volume_force_delete_when_volume_is_attaching [3.588191s] ... ok
-{13} cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromSnapshotTest.test_create_multiple_volume_from_snapshot [5.899315s] ... ok
-{8} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_volume_force_delete_when_volume_is_creating [3.618648s] ... ok
-{9} tempest.api.volume.admin.test_groups.GroupsV314Test.test_create_group_from_group [37.566008s] ... ok
-{9} tempest.api.volume.admin.test_volume_quota_classes.VolumeQuotaClassesTest.test_show_default_quota [0.150879s] ... ok
-{8} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_volume_force_delete_when_volume_is_error [3.549064s] ... ok
-{9} tempest.api.volume.admin.test_volume_quota_classes.VolumeQuotaClassesTest.test_update_default_quota [0.734345s] ... ok
-{6} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_dep_chain_2 [12.849023s] ... ok
-{4} cinder_tempest_plugin.api.volume.test_create_from_image.VolumeAndVolumeTypeFromImageTest.test_create_from_image_with_volume_type_image_property [36.930463s] ... ok
-{8} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_volume_force_delete_when_volume_is_maintenance [3.557345s] ... ok
-{9} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_delete_quota [0.290106s] ... ok
-{9} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_list_default_quotas [0.029102s] ... ok
-{9} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_list_quotas [0.045807s] ... ok
-{11} tempest.api.volume.test_volumes_clone.VolumesCloneTest.test_create_from_bootable_volume [16.865380s] ... ok
-{8} tempest.api.volume.admin.test_volumes_actions.VolumesActionsTest.test_volume_reset_status [3.798434s] ... ok
-{6} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_source_snapshot [7.058762s] ... ok
-{9} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_quota_usage [3.833810s] ... ok
-{7} tempest.scenario.test_server_volume_attachment.TestServerVolumeAttachScenarioOldVersion.test_old_versions_reject [53.514995s] ... ok
-{4} cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromSourceVolumeTest.test_create_multiple_volume_from_source_volume [5.974162s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_create_snapshot [5.936418s] ... ok
-{9} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_quota_usage_after_volume_transfer [4.145860s] ... ok
-{9} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_show_quota_usage [0.066236s] ... ok
-{9} tempest.api.volume.admin.test_volume_quotas.VolumeQuotasAdminTestJSON.test_update_all_quota_resources_for_tenant [0.291973s] ... ok
-{0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_image_defined_boot_from_volume [116.978909s] ... ok
-{8} setUpClass (tempest.scenario.test_encrypted_cinder_volumes.TestEncryptedCinderVolumes) ... SKIPPED: Encrypted volume attach is not supported
-{8} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectReaderTests.test_delete_message ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2009818 is resolved.
-{13} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_delete_snapshot [5.733323s] ... ok
-{7} setUpClass (cinder_tempest_plugin.api.volume.admin.test_consistencygroups.ConsistencyGroupsV2Test) ... SKIPPED: Cinder consistency group feature disabled
-{14} cinder_tempest_plugin.scenario.test_snapshots.SnapshotDataIntegrityTests.test_snapshot_data_integrity [102.380415s] ... ok
-{8} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectReaderTests.test_list_messages [1.848726s] ... ok
-{8} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectReaderTests.test_show_message [1.485276s] ... ok
-{10} tempest.scenario.test_stamp_pattern.TestStampPattern.test_stamp_pattern [124.625004s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_force_delete_snapshot [5.721629s] ... ok
-{9} tempest.api.volume.admin.test_volume_snapshot_quotas_negative.VolumeSnapshotQuotasNegativeTestJSON.test_quota_volume_gigabytes_snapshots [0.306490s] ... ok
-{9} tempest.api.volume.admin.test_volume_snapshot_quotas_negative.VolumeSnapshotQuotasNegativeTestJSON.test_quota_volume_snapshots [0.052838s] ... ok
-{6} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeDependencyTests.test_delete_source_volume [16.266643s] ... ok
-{14} setUpClass (cinder_tempest_plugin.scenario.test_volume_encrypted.TestEncryptedCinderVolumes) ... SKIPPED: Encrypted volume attach is not supported
-{11} tempest.api.volume.test_volumes_clone.VolumesCloneTest.test_create_from_volume [21.067515s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_list_snapshots [5.773038s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_manage_snapshot ... SKIPPED: manage snapshots are disabled
-{11} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectReaderTests33) ... SKIPPED: Cinder backup feature disabled
-{6} cinder_tempest_plugin.rbac.v3.test_capabilities.ProjectMemberTests.test_get_capabilities [0.305837s] ... ok
-{6} setUpClass (cinder_tempest_plugin.scenario.test_volume_multiattach.VolumeMultiattachTests) ... SKIPPED: Volume multi-attach is not available.
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_create_encryption_type [0.126087s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_create_or_update_extra_specs_for_volume_type [0.048942s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_create_volume_type [0.010643s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_delete_encryption_type [0.071834s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_delete_extra_spec_for_volume_type [0.038623s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_delete_volume_type [0.037544s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_list_all_extra_specs_for_volume_type [0.017605s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_list_volume_types [0.040335s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_show_default_volume_type ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2016402 is resolved.
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_show_encryption_spec_item [0.011805s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_show_encryption_type [0.011527s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_show_extra_spec_for_volume_type [0.044884s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_show_volume_type_detail [0.017705s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_update_encryption_type [0.010656s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_update_extra_spec_for_volume_type [0.013729s] ... ok
-{10} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesMemberTests.test_update_volume_type [0.013117s] ... ok
-{10} setUpClass (cinder_tempest_plugin.scenario.test_encrypted_volume_transfer.TransferEncryptedVolumeTest) ... SKIPPED: Encrypted volume attach is not supported
-{15} tempest.scenario.test_instances_with_cinder_volumes.TestInstancesWithCinderVolumes.test_instances_with_cinder_volumes_on_all_compute_nodes [140.540528s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_reset_snapshot_status [5.805454s] ... ok
-{9} tempest.api.volume.test_volume_delete_cascade.VolumesDeleteCascade.test_volume_delete_cascade [6.191070s] ... ok
-{5} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPatternV346.test_instance_boot_after_snapshot_deletion [172.378794s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_show_snapshot [5.660425s] ... ok
-{7} cinder_tempest_plugin.api.volume.test_volume_revert.VolumeRevertTests.test_volume_revert_to_snapshot [22.584842s] ... ok
-{9} tempest.api.volume.test_volume_delete_cascade.VolumesDeleteCascade.test_volume_from_snapshot_cascade_delete [7.194473s] ... ok
 {5} setUpClass (cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromBackupTest) ... SKIPPED: Cinder backup feature disabled
-{5} setUpClass (cinder_tempest_plugin.scenario.test_volume_concurrency.ConcurrentVolumeActionsTest) ... SKIPPED: Concurrency tests are disabled.
-{7} cinder_tempest_plugin.api.volume.test_volume_revert.VolumeRevertTests.test_volume_revert_to_snapshot_after_extended_negative [4.676383s] ... FAILED
-
-Captured traceback:
-~~~~~~~~~~~~~~~~~~~
-    Traceback (most recent call last):
-
-      File "/opt/stack/tempest/.tox/tempest/lib/python3.12/site-packages/cinder_tempest_plugin/api/volume/test_volume_revert.py", line 68, in test_volume_revert_to_snapshot_after_extended_negative
-    waiters.wait_for_volume_resource_status(self.volumes_client,
-
-      File "/opt/stack/tempest/tempest/common/waiters.py", line 366, in wait_for_volume_resource_status
-    raise exceptions.VolumeExtendErrorException(volume_id=resource_id)
-
-    tempest.exceptions.VolumeExtendErrorException: Volume 3eb8ccf4-a4d8-470f-8f4c-ceb77118125a failed to extend and is in error_extending status
-
-
-Captured pythonlogging:
-~~~~~~~~~~~~~~~~~~~~~~~
-    2026-12-25 00:39:48,355 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 202 POST http://<redacted-host>/volume/v3/volumes 0.182s
-2026-12-25 00:39:48,356 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: {"volume": {"size": 1, "name": "tempest-VolumeRevertTests-Volume-704252239"}}
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:48 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-298df5cb-867a-4293-b936-b69dad6ccc6a', 'content-length': '784', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-298df5cb-867a-4293-b936-b69dad6ccc6a', 'connection': 'close', 'status': '202', 'content-location': 'http://<redacted-host>/volume/v3/volumes'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.293870", "updated_at": null, "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null}}'
-2026-12-25 00:39:48,388 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.025s
-2026-12-25 00:39:48,388 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:48 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-29a5892d-765c-4835-80a0-cfd89543e4b4', 'content-length': '852', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-29a5892d-765c-4835-80a0-cfd89543e4b4', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": null, "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:49,430 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.033s
-2026-12-25 00:39:49,430 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'applicati
-    on/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:49 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-92f12e2a-4d0f-483a-a865-f6bf1d5c6a02', 'content-length': '876', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-92f12e2a-4d0f-483a-a865-f6bf1d5c6a02', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:48.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:50,472 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.034s
-2026-12-25 00:39:50,472 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:50 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-9a640cc9-e7b5-4627-a05b-84f6d3c82e4f', 'content-length': '877', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-9a640cc9-e7b5-4627-a05b-84f6d3c82e4f', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "available", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:49.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:50,481 1523572 INFO     [tempest.common.waiters] volume 3eb8ccf4-a4d8-470f-8f4c-ceb77118125a reached available after waiting for 2.481302 seconds
-2026-12-25 00:39:50,607 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 202 POST http://<redacted-host>/volume/v3/snapshots 0.125s
-2026-12-25 00:39:50,607 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Auth-Token': '<redacted>'}
-        Body: {"snapshot": {"volume_id": "3eb8ccf4-a4d8-470f-8f4c
-    -ceb77118125a", "metadata": {"mykey1": "value1"}, "name": "tempest-VolumeRevertTests-Snapshot-376359244"}}
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:50 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-f696cef4-52aa-436b-b450-4d4a479d16d8', 'content-length': '321', 'openstack-api-version': 'volume 3.0', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-f696cef4-52aa-436b-b450-4d4a479d16d8', 'connection': 'close', 'status': '202', 'content-location': 'http://<redacted-host>/volume/v3/snapshots'}
-        Body: b'{"snapshot": {"id": "16af4282-9432-4fba-9116-0429cbc24422", "created_at": "2026-12-24T19:09:50.546198", "updated_at": null, "name": "tempest-VolumeRevertTests-Snapshot-376359244", "description": null, "volume_id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "metadata": {"mykey1": "value1"}}}'
-2026-12-25 00:39:50,625 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422 0.015s
-2026-12-25 00:39:50,625 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:50 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-4f836865-0b12-405b-a1fc-b82afd06682e', 'content-length': '453', 'openstack-api-version': 'volume 3.0', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-4f836865-0b12-405b-a1fc-b82afd06682e', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422'}
-        Body: b'{"snapshot": {"id": "16af4282-9432-4fba-9116-0429cbc24422", "created_at": "2026-12-24T19:09:50.000000", "updated_at": null, "name": "tempest-VolumeRevertTests-Snapshot-376359244", "description": null, "volume_id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "metadata": {"mykey1": "value1"}, "os-extended-snapshot-attributes:project_id": "887b2ba2a6fd4fa1a8083bafe81d03d0", "os-extended-snapshot-attributes:progress": "0%"}}'
-2026-12-25 00:39:51,645 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422 0.016s
-2026-12-25 00:39:51,645 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:51 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-b261000f-5fde-45b5-ac25-e1e2cd641c45', 'content-length': '480', 'openstack-api-version': 'volume 3.0', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-b261000f-5fde-45b5-ac25-e1e2cd641c45', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422'}
-        Body: b'{"snapshot": {"id": "16af4282-9432-4fba-9116-0429cbc24422", "created_at": "2026-12-24T19:09:50.000000", "updated_at": "2026-12-24T19:09:50.000000", "name": "tempest-VolumeRevertTests-Snapshot-376359244", "description": null, "volume_id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "available", "size": 1, "metadata": {"mykey1": "value1"}, "os-extended-snapshot-attributes:project_id": "887b2ba2a6fd4fa1a8083bafe81d03d0", "os-extended-snapshot-attributes:progress": "100%"}}'
-2026-12-25 00:39:51,648 1523572 INFO     [tempest.common.waiters] snapshot 16af4282-9432-4fba-9116-0429cbc24422 reached availabl
-    e after waiting for 1.648180 seconds
-2026-12-25 00:39:51,724 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:test_volume_revert_to_snapshot_after_extended_negative): 202 POST http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a/action 0.076s
-2026-12-25 00:39:51,724 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: {"os-extend": {"new_size": 2}}
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:51 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'x-compute-request-id': 'req-8a3f1c94-c939-4afd-8b05-4af1c40906cf', 'content-length': '0', 'content-type': 'application/json', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-8a3f1c94-c939-4afd-8b05-4af1c40906cf', 'connection': 'close', 'status': '202', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a/action'}
-        Body: b''
-2026-12-25 00:39:51,748 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:test_volume_revert_to_snapshot_after_extended_negative): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.023s
-2026-12-25 00:39:51,749 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:51 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-6cd1c52f-0582-4a01-bfba-89610fd93496', 'content-length': '877', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-6cd1c52f-0582-4a01-bfba-89610fd93496', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "extending", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:51.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:52,793 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:test_volume_revert_to_snapshot_after_extended_negative): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.035s
-2026-12-25 00:39:52,793 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:52 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-cec2fbbd-d664-4a75-9eca-5ea248dccba5', 'content-length': '883', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-cec2fbbd-d664-4a75-9eca-5ea
-    248dccba5', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "error_extending", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:51.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-
-{13} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_unmanage_snapshot [5.628057s] ... ok
-{9} tempest.api.volume.test_volumes_clone_negative.VolumesCloneNegativeTest.test_create_from_volume_decreasing_size [3.650819s] ... ok
-{9} setUpClass (cinder_tempest_plugin.api.volume.test_volume_backup.VolumesBackupsTest) ... SKIPPED: Cinder backup feature disabled
-{9} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectReaderTests39) ... SKIPPED: Cinder backup feature disabled
-{9} cinder_tempest_plugin.rbac.v3.test_capabilities.ProjectReaderTests.test_get_capabilities [0.207124s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_update_snapshot [5.717792s] ... ok
-{7} cinder_tempest_plugin.api.volume.test_volume_unicode.CinderUnicodeTest.test_create_delete_unicode_volume_name [0.040401s] ... ok
-{7} cinder_tempest_plugin.api.volume.test_volume_unicode.CinderUnicodeTest.test_snapshot_create_volume_description_non_ascii_code [3.502054s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_snapshots.ProjectMemberTests.test_update_snapshot_status [5.642650s] ... ok
-{15} cinder_tempest_plugin.scenario.test_snapshots.SnapshotDependencyTests.test_snapshot_removal [8.320687s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_create_encryption_type [0.080437s] ... ok
-{7} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectAdminTests33) ... SKIPPED: Cinder backup feature disabled
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_create_or_update_extra_specs_for_volume_type [0.113627s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_create_volume_type [0.078156s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_delete_encryption_type [0.094159s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_delete_extra_spec_for_volume_type [0.056978s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_delete_volume_type [0.072272s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_list_all_extra_specs_for_volume_type [0.016016s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_list_volume_types [0.034705s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_show_default_volume_type ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2016402 is resolved.
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_show_encryption_spec_item [0.014768s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_show_encryption_type [0.018857s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_show_extra_spec_for_volume_type [0.030626s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_show_volume_type_detail [0.017119s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_update_encryption_type [0.030056s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_update_extra_spec_for_volume_type [0.036369s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesAdminTests.test_update_volume_type [0.022306s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_create_encryption_type [0.103204s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_create_or_update_extra_specs_for_volume_type [0.047959s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_create_volume_type [0.011230s] ... ok
-{7} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectMemberTests.test_delete_message [1.798547s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_delete_encryption_type [0.058717s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_delete_extra_spec_for_volume_type [0.038196s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_delete_volume_type [0.031833s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_list_all_extra_specs_for_volume_type [0.015919s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_list_volume_types ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2016402 is resolved.
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_show_default_volume_type ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2016402 is resolved.
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_show_encryption_spec_item [0.012879s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_show_encryption_type [0.009501s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_show_extra_spec_for_volume_type [0.042999s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_show_volume_type_detail ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2016402 is resolved.
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_update_encryption_type [0.011640s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_update_extra_spec_for_volume_type [0.014842s] ... ok
-{13} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_update_volume_type [0.011015s] ... ok
-{7} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectMemberTests.test_list_messages [1.478959s] ... ok
-{7} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectMemberTests.test_show_message [1.468044s] ... ok
-{0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_volume_boot_pattern [152.050309s] ... ok
-{0} setUpClass (cinder_tempest_plugin.api.volume.admin.test_volume_backup.VolumesBackupsTest) ... SKIPPED: Cinder backup feature disabled
-{0} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectMemberTests33) ... SKIPPED: Cinder backup feature disabled
-{0} setUpClass (cinder_tempest_plugin.scenario.test_volume_replication.VolumeReplicationTest) ... SKIPPED: Volume replication feature disabled
-
-==============================
-Failed 1 tests - output below:
-==============================
-
-cinder_tempest_plugin.api.volume.test_volume_revert.VolumeRevertTests.test_volume_revert_to_snapshot_after_extended_negative[id-4e8b0788-87fe-430d-be7a-444d7f8e0347]
----------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-Captured traceback:
-~~~~~~~~~~~~~~~~~~~
-    Traceback (most recent call last):
-
-      File "/opt/stack/tempest/.tox/tempest/lib/python3.12/site-packages/cinder_tempest_plugin/api/volume/test_volume_revert.py", line 68, in test_volume_revert_to_snapshot_after_extended_negative
-    waiters.wait_for_volume_resource_status(self.volumes_client,
-
-      File "/opt/stack/tempest/tempest/common/waiters.py", line 366, in wait_for_volume_resource_status
-    raise exceptions.VolumeExtendErrorException(volume_id=resource_id)
-
-    tempest.exceptions.VolumeExtendErrorException: Volume 3eb8ccf4-a4d8-470f-8f4c-ceb77118125a failed to extend and is in error_extending status
-
-
-Captured pythonlogging:
-~~~~~~~~~~~~~~~~~~~~~~~
-    2026-12-25 00:39:48,355 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 202 POST http://<redacted-host>/volume/v3/volumes 0.182s
-2026-12-25 00:39:48,356 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: {"volume": {"size": 1, "name": "tempest-VolumeRevertTests-Volume-704252239"}}
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:48 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-298df5cb-867a-4293-b936-b69dad6ccc6a', 'content-length': '784', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-298df5cb-867a-4293-b936-b69dad6ccc6a', 'connection': 'close', 'status': '202', 'content-location': 'http://<redacted-host>/volume/v3/volumes'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.293870", "updated_at": null, "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null}}'
-2026-12-25 00:39:48,388 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.025s
-2026-12-25 00:39:48,388 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:48 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-29a5892d-765c-4835-80a0-cfd89543e4b4', 'content-length': '852', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-29a5892d-765c-4835-80a0-cfd89543e4b4', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": null, "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:49,430 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.033s
-2026-12-25 00:39:49,430 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'applicati
-    on/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:49 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-92f12e2a-4d0f-483a-a865-f6bf1d5c6a02', 'content-length': '876', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-92f12e2a-4d0f-483a-a865-f6bf1d5c6a02', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:48.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:50,472 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.034s
-2026-12-25 00:39:50,472 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:50 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-9a640cc9-e7b5-4627-a05b-84f6d3c82e4f', 'content-length': '877', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-9a640cc9-e7b5-4627-a05b-84f6d3c82e4f', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "available", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:49.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:50,481 1523572 INFO     [tempest.common.waiters] volume 3eb8ccf4-a4d8-470f-8f4c-ceb77118125a reached available after waiting for 2.481302 seconds
-2026-12-25 00:39:50,607 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 202 POST http://<redacted-host>/volume/v3/snapshots 0.125s
-2026-12-25 00:39:50,607 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Auth-Token': '<redacted>'}
-        Body: {"snapshot": {"volume_id": "3eb8ccf4-a4d8-470f-8f4c
-    -ceb77118125a", "metadata": {"mykey1": "value1"}, "name": "tempest-VolumeRevertTests-Snapshot-376359244"}}
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:50 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-f696cef4-52aa-436b-b450-4d4a479d16d8', 'content-length': '321', 'openstack-api-version': 'volume 3.0', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-f696cef4-52aa-436b-b450-4d4a479d16d8', 'connection': 'close', 'status': '202', 'content-location': 'http://<redacted-host>/volume/v3/snapshots'}
-        Body: b'{"snapshot": {"id": "16af4282-9432-4fba-9116-0429cbc24422", "created_at": "2026-12-24T19:09:50.546198", "updated_at": null, "name": "tempest-VolumeRevertTests-Snapshot-376359244", "description": null, "volume_id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "metadata": {"mykey1": "value1"}}}'
-2026-12-25 00:39:50,625 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422 0.015s
-2026-12-25 00:39:50,625 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:50 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-4f836865-0b12-405b-a1fc-b82afd06682e', 'content-length': '453', 'openstack-api-version': 'volume 3.0', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-4f836865-0b12-405b-a1fc-b82afd06682e', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422'}
-        Body: b'{"snapshot": {"id": "16af4282-9432-4fba-9116-0429cbc24422", "created_at": "2026-12-24T19:09:50.000000", "updated_at": null, "name": "tempest-VolumeRevertTests-Snapshot-376359244", "description": null, "volume_id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "creating", "size": 1, "metadata": {"mykey1": "value1"}, "os-extended-snapshot-attributes:project_id": "887b2ba2a6fd4fa1a8083bafe81d03d0", "os-extended-snapshot-attributes:progress": "0%"}}'
-2026-12-25 00:39:51,645 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:setUp): 200 GET http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422 0.016s
-2026-12-25 00:39:51,645 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:51 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-b261000f-5fde-45b5-ac25-e1e2cd641c45', 'content-length': '480', 'openstack-api-version': 'volume 3.0', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-b261000f-5fde-45b5-ac25-e1e2cd641c45', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/snapshots/16af4282-9432-4fba-9116-0429cbc24422'}
-        Body: b'{"snapshot": {"id": "16af4282-9432-4fba-9116-0429cbc24422", "created_at": "2026-12-24T19:09:50.000000", "updated_at": "2026-12-24T19:09:50.000000", "name": "tempest-VolumeRevertTests-Snapshot-376359244", "description": null, "volume_id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "available", "size": 1, "metadata": {"mykey1": "value1"}, "os-extended-snapshot-attributes:project_id": "887b2ba2a6fd4fa1a8083bafe81d03d0", "os-extended-snapshot-attributes:progress": "100%"}}'
-2026-12-25 00:39:51,648 1523572 INFO     [tempest.common.waiters] snapshot 16af4282-9432-4fba-9116-0429cbc24422 reached availabl
-    e after waiting for 1.648180 seconds
-2026-12-25 00:39:51,724 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:test_volume_revert_to_snapshot_after_extended_negative): 202 POST http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a/action 0.076s
-2026-12-25 00:39:51,724 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: {"os-extend": {"new_size": 2}}
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:51 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'x-compute-request-id': 'req-8a3f1c94-c939-4afd-8b05-4af1c40906cf', 'content-length': '0', 'content-type': 'application/json', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-8a3f1c94-c939-4afd-8b05-4af1c40906cf', 'connection': 'close', 'status': '202', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a/action'}
-        Body: b''
-2026-12-25 00:39:51,748 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:test_volume_revert_to_snapshot_after_extended_negative): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.023s
-2026-12-25 00:39:51,749 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:51 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-6cd1c52f-0582-4a01-bfba-89610fd93496', 'content-length': '877', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-6cd1c52f-0582-4a01-bfba-89610fd93496', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "extending", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:51.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-2026-12-25 00:39:52,793 1523572 INFO     [tempest.lib.common.rest_client] Request (VolumeRevertTests:test_volume_revert_to_snapshot_after_extended_negative): 200 GET http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a 0.035s
-2026-12-25 00:39:52,793 1523572 DEBUG    [tempest.lib.common.rest_client] Request - Headers: {'Content-Type': 'application/json', 'Accept': 'application/json', 'Openstack-Api-Version': 'volume 3.40', 'X-Auth-Token': '<redacted>'}
-        Body: None
-    Response - Headers: {'date': 'Thu, 24 Dec 2026 19:09:52 GMT', 'server': 'Apache/2.4.63 (Red Hat Enterprise Linux) OpenSSL/3.5.10 mod_fcgid/2.3.9 mod_wsgi/5.0.0 Python/3.12', 'content-type': 'application/json', 'x-compute-request-id': 'req-cec2fbbd-d664-4a75-9eca-5ea248dccba5', 'content-length': '883', 'openstack-api-version': 'volume 3.40', 'vary': 'OpenStack-API-Version', 'x-openstack-request-id': 'req-cec2fbbd-d664-4a75-9eca-5ea
-    248dccba5', 'connection': 'close', 'status': '200', 'content-location': 'http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a'}
-        Body: b'{"volume": {"id": "3eb8ccf4-a4d8-470f-8f4c-ceb77118125a", "status": "error_extending", "size": 1, "availability_zone": "openstack", "created_at": "2026-12-24T19:09:48.000000", "updated_at": "2026-12-24T19:09:51.000000", "name": "tempest-VolumeRevertTests-Volume-704252239", "description": null, "volume_type": "infoscale-sgclass0", "snapshot_id": null, "source_volid": null, "metadata": {}, "links": [{"rel": "self", "href": "http://<redacted-host>/volume/v3/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}, {"rel": "bookmark", "href": "http://<redacted-host>/volume/volumes/3eb8ccf4-a4d8-470f-8f4c-ceb77118125a"}], "user_id": "0d608b501ef54a3580a4ad0ec419b497", "bootable": "false", "encrypted": false, "replication_status": null, "consistencygroup_id": null, "multiattach": false, "attachments": [], "group_id": null, "os-vol-tenant-attr:tenant_id": "887b2ba2a6fd4fa1a8083bafe81d03d0"}}'
-
-
+{12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_show_volume [3.432642s] ... ok
+{5} cinder_tempest_plugin.api.volume.test_volume_unicode.CinderUnicodeTest.test_create_delete_unicode_volume_name [0.036198s] ... ok
+{9} setUpClass (cinder_tempest_plugin.api.volume.admin.test_volume_replication.VolumeReplicationTest) ... SKIPPED: Volume replication feature disabled
+{8} cinder_tempest_plugin.api.volume.test_multiple_volume_from_resource.CreateVolumesFromSnapshotTest.test_create_multiple_volume_from_snapshot [5.652107s] ... ok
+{14} tempest.api.volume.admin.test_group_snapshots.GroupSnapshotsTest.test_group_snapshot_create_show_list_delete [31.978450s] ... ok
+{12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_show_volume_summary [3.402652s] ... ok
+{12} cinder_tempest_plugin.rbac.v3.test_volumes.ProjectReaderTests.test_update_volume ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2020113 is resolved.
+{5} cinder_tempest_plugin.api.volume.test_volume_unicode.CinderUnicodeTest.test_snapshot_create_volume_description_non_ascii_code [2.481900s] ... ok
+{14} setUpClass (tempest.api.volume.admin.test_multi_backend.VolumeMultiBackendTest) ... SKIPPED: Cinder multi-backend feature disabled
+{6} cinder_tempest_plugin.api.volume.test_create_from_image.VolumeAndVolumeTypeFromImageTest.test_create_from_image_with_volume_type_image_property [31.820723s] ... ok
+{9} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_1 [8.079016s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_create_encryption_type [0.178698s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_create_or_update_extra_specs_for_volume_type [0.051604s] ... ok
+{13} tempest.scenario.test_instances_with_cinder_volumes.TestInstancesWithCinderVolumes.test_instances_with_cinder_volumes_on_all_compute_nodes [168.897814s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_create_volume_type [0.011527s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_delete_encryption_type [0.077465s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_delete_extra_spec_for_volume_type [0.049168s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_delete_volume_type [0.049834s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_list_all_extra_specs_for_volume_type [0.022660s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_list_volume_types ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2016402 is resolved.
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_show_default_volume_type ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2016402 is resolved.
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_show_encryption_spec_item [0.010591s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_show_encryption_type [0.011712s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_show_extra_spec_for_volume_type [0.039247s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_show_volume_type_detail ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2016402 is resolved.
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_update_encryption_type [0.012084s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_update_extra_spec_for_volume_type [0.010336s] ... ok
+{8} cinder_tempest_plugin.rbac.v3.test_volume_types.VolumeTypesReaderTests.test_update_volume_type [0.013865s] ... ok
+{8} setUpClass (cinder_tempest_plugin.scenario.test_volume_encrypted.TestEncryptedCinderVolumes) ... SKIPPED: Encrypted volume attach is not supported
+{15} cinder_tempest_plugin.scenario.test_snapshots.SnapshotDataIntegrityTests.test_snapshot_data_integrity [101.835122s] ... ok
+{13} setUpClass (cinder_tempest_plugin.api.volume.test_volume_backup.VolumesBackupsTest) ... SKIPPED: Cinder backup feature disabled
+{9} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_2 [15.403903s] ... ok
+{6} cinder_tempest_plugin.scenario.test_snapshots.SnapshotDependencyTests.test_snapshot_removal [8.200603s] ... ok
+{14} tempest.api.volume.admin.test_volume_retype.VolumeRetypeWithoutMigrationTest.test_available_volume_retype [28.703414s] ... ok
+{14} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_create_snapshot_with_nonexistent_volume_id [0.154567s] ... ok
+{14} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_create_snapshot_without_passing_volume_id [0.043726s] ... ok
+{14} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_list_snapshot_invalid_param_limit [0.042367s] ... ok
+{14} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_list_snapshots_invalid_param_marker [0.020060s] ... ok
+{14} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_list_snapshots_invalid_param_sort [0.012539s] ... ok
+{9} cinder_tempest_plugin.api.volume.test_volume_dependency.VolumeImageDependencyTests.test_image_volume_dependencies_3 [12.323666s] ... ok
+{6} setUpClass (cinder_tempest_plugin.scenario.test_volume_replication.VolumeReplicationTest) ... SKIPPED: Volume replication feature disabled
+{14} tempest.api.volume.test_volumes_snapshots_negative.VolumesSnapshotNegativeTestJSON.test_volume_from_snapshot_decreasing_size [5.722977s] ... ok
+{14} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectReaderTests.test_delete_message ... SKIPPED: Skipped until bug: https://launchpad.net/bugs/2009818 is resolved.
+{14} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectReaderTests.test_list_messages [1.598389s] ... ok
+{14} cinder_tempest_plugin.rbac.v3.test_user_messages.ProjectReaderTests.test_show_message [1.432298s] ... ok
+{0} tempest.scenario.test_volume_boot_pattern.TestVolumeBootPattern.test_volume_boot_pattern [157.436863s] ... ok
+{0} setUpClass (cinder_tempest_plugin.rbac.v3.test_backups.ProjectMemberTests39) ... SKIPPED: Cinder backup feature disabled
 
 ======
 Totals
 ======
-Ran: 408 tests in 546.9632 sec.
- - Passed: 346
+Ran: 408 tests in 531.9561 sec.
+ - Passed: 347
  - Skipped: 61
  - Expected Fail: 0
  - Unexpected Success: 0
- - Failed: 1
-Sum of execute time for each test: 4651.9166 sec.
+ - Failed: 0
+Sum of execute time for each test: 4958.1234 sec.
 
 ==============
 Worker Balance
 ==============
- - Worker 0 (10 tests) => 0:08:33.219384
- - Worker 1 (6 tests) => 0:04:51.161278
- - Worker 2 (24 tests) => 0:05:13.277757
- - Worker 3 (14 tests) => 0:05:34.670470
- - Worker 4 (21 tests) => 0:06:23.767710
- - Worker 5 (27 tests) => 0:06:12.369686
- - Worker 6 (20 tests) => 0:05:14.430651
- - Worker 7 (22 tests) => 0:05:54.352357
- - Worker 8 (16 tests) => 0:06:33.339303
- - Worker 9 (26 tests) => 0:06:17.969807
- - Worker 10 (55 tests) => 0:06:45.364178
- - Worker 11 (11 tests) => 0:06:05.960413
- - Worker 12 (25 tests) => 0:04:53.432251
- - Worker 13 (85 tests) => 0:05:44.202289
- - Worker 14 (26 tests) => 0:06:15.721002
- - Worker 15 (20 tests) => 0:06:31.006676
-ERROR: InvocationError for command /opt/stack/tempest/.tox/tempest/bin/tempest run --regex '(^tempest\.(api|scenario)\..*volume|^cinder_tempest_plugin\.)' (exited with code 1)
+ - Worker 0 (10 tests) => 0:08:51.401161
+ - Worker 1 (6 tests) => 0:04:47.837266
+ - Worker 2 (7 tests) => 0:05:15.340548
+ - Worker 3 (21 tests) => 0:06:39.682625
+ - Worker 4 (52 tests) => 0:06:54.067795
+ - Worker 5 (26 tests) => 0:07:05.193686
+ - Worker 6 (29 tests) => 0:07:17.057968
+ - Worker 7 (30 tests) => 0:06:14.666970
+ - Worker 8 (32 tests) => 0:06:25.561352
+ - Worker 9 (37 tests) => 0:06:16.047892
+ - Worker 10 (71 tests) => 0:06:12.281104
+ - Worker 11 (20 tests) => 0:06:18.014744
+ - Worker 12 (23 tests) => 0:06:42.488450
+ - Worker 13 (11 tests) => 0:06:40.215116
+ - Worker 14 (17 tests) => 0:07:47.672207
+ - Worker 15 (16 tests) => 0:07:15.181025
 ___________________________________ summary ____________________________________
-ERROR:   all: commands failed
+  all: commands succeeded
+  congratulations :)
